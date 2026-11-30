@@ -1,4 +1,5 @@
-// Type checks the root files: end-to-end tests and tool configs. Each workspace has its own.
+// Type checks the root files: end-to-end tests, tool configs and the ac:check script. Each
+// workspace has its own.
 {
 	"compilerOptions": {
 		"target": "es2023",
@@ -9,7 +10,9 @@
 		"strict": true,
 		"noEmit": true,
 		"skipLibCheck": true,
-		"isolatedModules": true
+		"isolatedModules": true,
+		// Scripts run with Node.js type stripping, which needs the .ts extension in imports.
+		"allowImportingTsExtensions": true
 	},
-	"include": ["e2e", "playwright.config.ts", "vitest.config.ts"]
+	"include": ["e2e", "playwright.config.ts", "vitest.config.ts", "scripts/ac-check*.ts"]
 }

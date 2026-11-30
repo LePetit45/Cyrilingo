@@ -24,3 +24,6 @@ blob-report
 
 # Text-to-speech bench clips (scripts/audio/bench.ts)
 scripts/audio/bench-out/
+
+# Coverage (npm run coverage)
+/coverage
