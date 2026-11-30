@@ -14,17 +14,25 @@ export type Visit = (screen: string) => Promise<void>;
 
 const ALL_LESSONS = LESSONS.map(({ id }) => id);
 
-/** Replaces the device's settings and progress, as a returning learner's. */
-async function setProgress(page: Page, completedLessons: string[], examPassed = false) {
+/**
+ * Replaces the device's settings and progress, as a returning learner's, the interface in the
+ * browser's language (French in the tests) unless another one is given.
+ */
+async function setProgress(
+	page: Page,
+	completedLessons: string[],
+	examPassed = false,
+	language: 'fr' | 'en' | null = null
+) {
 	await page.evaluate(
-		(progress) => {
+		({ progress, language }) => {
 			localStorage.setItem(
 				'cyrilingo.settings.v1',
-				JSON.stringify({ sound: true, soundEffects: true, welcomed: true })
+				JSON.stringify({ sound: true, soundEffects: true, welcomed: true, language })
 			);
 			localStorage.setItem('cyrilingo.progress.v1', JSON.stringify(progress));
 		},
-		{ completedLessons, examPassed }
+		{ progress: { completedLessons, examPassed }, language }
 	);
 }
 
@@ -248,10 +256,37 @@ export async function signedInTour(page: Page, visit: Visit, browserName: string
 	await page.unroute('**/api/progress');
 }
 
+/**
+ * The English interface (SPEC.md › UI › Languages): the settings with the language switch, the
+ * path, and a lesson's card, question and wrong answer. Its other screens share these layouts.
+ */
+export async function englishTour(page: Page, visit: Visit) {
+	await page.goto('/');
+	await setProgress(page, ALL_LESSONS.slice(0, 8), false, 'en');
+	await open(page, '/settings');
+	await expect(heading(page)).toHaveText('Settings');
+	await visit('settings, English');
+	await open(page, '/');
+	await visit('path, English');
+
+	await open(page, '/lesson/l9');
+	await visit('lesson, discovery card, English');
+	for (let card = 0; card < 3; card++) {
+		await page.getByRole('button', { name: /Next|On to the questions/ }).click();
+	}
+	await expect(page.locator('.prompt')).toBeVisible();
+	await visit('lesson, question, English');
+	await page.getByRole('button', { name: 'I don’t know' }).click();
+	await expect(feedback(page)).toContainText('Here is the answer');
+	await visit('lesson, « I don’t know », English');
+	await setProgress(page, []);
+}
+
 /** Every tour, one after the other. */
 export async function everyScreen(page: Page, visit: Visit, browserName: string) {
 	await guestTour(page, visit);
 	await sessionTour(page, visit);
+	await englishTour(page, visit);
 	await signedInTour(page, visit, browserName);
 }
 
