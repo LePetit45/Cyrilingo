@@ -385,7 +385,7 @@ export const fr = {
 		title: 'À propos',
 		paragraphs: [
 			'Cyrilingo t’apprend à lire l’alphabet cyrillique bulgare : panneaux, menus, noms de villes… même sans comprendre la langue.',
-			'Tout fonctionne hors connexion une fois l’application ouverte. Sans compte, ta progression reste dans ton navigateur. Le seul cookie est celui de ta session si tu te connectes, et il n’y a aucun suivi.',
+			'Sans compte, ta progression reste dans ton navigateur. Le seul cookie est celui de ta session si tu te connectes, et il n’y a aucun suivi.',
 			'Lecture à voix haute : quand tu lis un mot au micro, l’enregistrement de ta voix est envoyé à Microsoft Azure, qui le transcrit. Ni Cyrilingo ni Azure ne le conservent, et rien d’autre n’est envoyé : ni le mot attendu, ni ton adresse e-mail.'
 		],
 		version: (version: string) => `Version ${version}`,

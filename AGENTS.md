@@ -4,7 +4,7 @@ What an agent reads at the start of every session on this repository. The produc
 
 ## Project
 
-Cyrilingo teaches French speakers to read the Bulgarian Cyrillic alphabet. npm workspaces monorepo:
+Cyrilingo teaches French and English speakers to read the Bulgarian Cyrillic alphabet. npm workspaces monorepo:
 
 - `packages/core`: pure TypeScript shared by both sides (alphabet, content, lesson engine, answer checking). No framework, no I/O.
 - `apps/web`: SvelteKit + Svelte 5 static web app (no offline mode, guest mode).

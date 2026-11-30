@@ -42,6 +42,12 @@ describe('UI catalogs', () => {
 		}
 	});
 
+	it('date the diploma the way of each language', () => {
+		const date = new Date(2026, 10, 30);
+		expect(getMessages('fr').diploma.date(date)).toBe('30 novembre 2026');
+		expect(getMessages('en').diploma.date(date)).toBe('November 30, 2026');
+	});
+
 	it('[AC-67] lay out the in-app keyboard in AZERTY in French and QWERTY in English', () => {
 		expect(getMessages('fr').keyboard.layout[0]).toMatch(/^azerty/);
 		expect(getMessages('en').keyboard.layout[0]).toMatch(/^qwerty/);

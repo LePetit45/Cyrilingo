@@ -4,11 +4,11 @@ This file is the source of truth for scope and decisions; [AGENTS.md](AGENTS.md)
 
 ## Project option
 
-Own project: Cyrilingo, a web app that teaches French speakers to read the Bulgarian Cyrillic alphabet.
+Own project: Cyrilingo, a web app that teaches French and English speakers to read the Bulgarian Cyrillic alphabet.
 
 ## Goals
 
-- A French speaker who finishes the 10 lessons can sound out any Bulgarian word (signs, menus, names) without necessarily understanding it, and passes the final exam with 90 % or more.
+- A French or English speaker who finishes the 10 lessons can sound out any Bulgarian word (signs, menus, names) without necessarily understanding it, and passes the final exam with 90 % or more.
 - The whole course is playable without an account; signing in is encouraged, never required.
 - A learner signs in with an e-mail and a password or with Google, one person always ends up with one account, and their progress follows them across devices.
 - A signed-in learner builds personal word lists and reviews them.
@@ -333,7 +333,7 @@ The read-aloud question shows that it is **working** (microphone pulsing and « 
 
 ### Languages
 
-The interface ships in **French** and **English** (British spelling):
+The interface ships in **French** and **English** (American spelling):
 
 - UI strings live in `apps/web/src/lib/i18n/locales/<lang>.ts`, learner-facing content (section intros, word translations, sound explanations, letter notes, phonetic transliterations) in `packages/core/src/content/i18n/<lang>.ts`. French is the reference catalog: its type is what another language implements, so a missing or extra string is a compile error, and a unit test compares the catalogs key by key (AC-68).
 - No learner-facing text anywhere else: not in components (quotation marks and number formats included: « » and no-break spaces in French, “ ” in English), not in the API (it returns error codes, which the front end maps to sentences), not in the database (words have no translation column), not in MCP tool output (it returns Cyrillic and official transliterations, which do not depend on the language).

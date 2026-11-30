@@ -1,6 +1,6 @@
 // English UI strings, typed against the French reference catalog: a missing or extra string is a
 // compile error (SPEC.md › UI › Languages). Learner-facing text is allowed in English here only
-// (see AGENTS.md). British spelling; curly quotes and apostrophes.
+// (see AGENTS.md). American spelling; curly quotes and apostrophes.
 import type { Messages } from '../index.js';
 
 export const en: Messages = {
@@ -189,7 +189,7 @@ export const en: Messages = {
 		nameLabel: 'Your first name (it is not saved)',
 		namePlaceholder: 'Your first name',
 		date: (date: Date) =>
-			date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+			date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }),
 		backHome: 'Back to the path'
 	},
 	lists: {
@@ -299,7 +299,7 @@ export const en: Messages = {
 				'Google has not verified this e-mail address. Verify it in your Google account, or create an account with a password.',
 			google_unavailable:
 				'Signing in with Google is not available right now. Use your e-mail address and a password.',
-			google_cancelled: 'Signing in with Google was cancelled.'
+			google_cancelled: 'Signing in with Google was canceled.'
 		}
 	},
 	account: {
@@ -374,7 +374,7 @@ export const en: Messages = {
 		title: 'About',
 		paragraphs: [
 			'Cyrilingo teaches you to read the Bulgarian Cyrillic alphabet: signs, menus, town names… even without understanding the language.',
-			'Everything works offline once the app is open. Without an account, your progress stays in your browser. The only cookie is your session’s, if you sign in, and there is no tracking.',
+			'Without an account, your progress stays in your browser. The only cookie is your session’s, if you sign in, and there is no tracking.',
 			'Reading aloud: when you read a word into the microphone, the recording of your voice is sent to Microsoft Azure, which transcribes it. Neither Cyrilingo nor Azure keeps it, and nothing else is sent: neither the expected word nor your e-mail address.'
 		],
 		version: (version: string) => `Version ${version}`,
