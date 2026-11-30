@@ -29,6 +29,7 @@
 		"db:migrate": "npm run db:migrate -w @cyrilingo/api"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@cyrilingo/core": "*",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.60.0",

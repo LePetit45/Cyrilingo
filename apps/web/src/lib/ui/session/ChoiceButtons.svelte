@@ -73,7 +73,7 @@
 	.choices {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.875rem;
+		gap: var(--space-14);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -95,8 +95,8 @@
 		place-items: center;
 		width: 100%;
 		min-height: 5.5rem;
-		padding: 0.75rem;
-		font-size: 2rem;
+		padding: var(--space-12);
+		font-size: var(--font-size-32);
 		font-weight: 900;
 		color: var(--fg);
 		background: var(--bg);
@@ -112,7 +112,7 @@
 	}
 
 	.choice.cyrillic {
-		font-size: 2.5rem;
+		font-size: var(--font-size-40);
 	}
 
 	.choice:active:not(:disabled) {
@@ -126,9 +126,9 @@
 
 	.key {
 		position: absolute;
-		top: 0.375rem;
-		left: 0.625rem;
-		font-size: 0.8125rem;
+		top: var(--space-6);
+		left: var(--space-10);
+		font-size: var(--font-size-13);
 		font-weight: 800;
 		color: var(--color-text-muted);
 	}

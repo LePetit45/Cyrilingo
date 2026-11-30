@@ -10,10 +10,16 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import LetterCard from '#lib/ui/LetterCard.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
+	import Spinner from '#lib/ui/Spinner.svelte';
 	import { app } from '#lib/ui/state/app.svelte.js';
+	import { cyrillicFontReady, loadCyrillicFont } from '#lib/ui/state/fonts.svelte.js';
+	import { onMount } from 'svelte';
 
 	// The 30 letters, learned (their lesson is completed, in green) or not yet (in white) (spec §6,
-	// §7.1). Any letter opens its discovery card, learned or not (free navigation, spec §4.2).
+	// §7.1). Any letter opens its discovery card, learned or not (free navigation, spec §4.2). The
+	// letters show once their font is loaded, with a spinner meanwhile (SPEC.md › Four states).
+	onMount(loadCyrillicFont);
+
 	const learnedCount = $derived(
 		BULGARIAN_ALPHABET.filter((letter) => isLetterLearned(app.progress, letter)).length
 	);
@@ -36,22 +42,29 @@
 	<p class="count">{m.alphabet.learnedCount(learnedCount, BULGARIAN_ALPHABET.length)}</p>
 	<ProgressBar value={learnedCount / BULGARIAN_ALPHABET.length} />
 </div>
+{#if learnedCount === 0}
+	<p class="empty">{m.alphabet.none}</p>
+{/if}
 
-<ul class="grid">
-	{#each BULGARIAN_ALPHABET as letter (letter)}
-		{@const learned = isLetterLearned(app.progress, letter)}
-		<li>
-			<button
-				type="button"
-				class={['letter', { learned }]}
-				onclick={() => open(letter)}
-				aria-label="{letter}, {learned ? m.alphabet.learned : m.alphabet.notLearned}"
-			>
-				<Cyrillic>{letter}{toLowercase(letter)}</Cyrillic>
-			</button>
-		</li>
-	{/each}
-</ul>
+{#if !cyrillicFontReady()}
+	<Spinner />
+{:else}
+	<ul class="grid">
+		{#each BULGARIAN_ALPHABET as letter (letter)}
+			{@const learned = isLetterLearned(app.progress, letter)}
+			<li>
+				<button
+					type="button"
+					class={['letter', { learned }]}
+					onclick={() => open(letter)}
+					aria-label="{letter}, {learned ? m.alphabet.learned : m.alphabet.notLearned}"
+				>
+					<Cyrillic>{letter}{toLowercase(letter)}</Cyrillic>
+				</button>
+			</li>
+		{/each}
+	</ul>
+{/if}
 
 <dialog
 	bind:this={dialog}
@@ -87,13 +100,13 @@
 <style>
 	h1 {
 		margin: 0;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.progress {
 		display: grid;
-		gap: 0.5rem;
-		margin: 0.25rem 0 1.5rem;
+		gap: var(--space-8);
+		margin: var(--space-4) 0 var(--space-24);
 	}
 
 	.count {
@@ -102,10 +115,16 @@
 		color: var(--color-text-muted);
 	}
 
+	.empty {
+		margin: calc(-1 * var(--space-8)) 0 var(--space-24);
+		font-weight: 700;
+		color: var(--color-text-muted);
+	}
+
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
-		gap: 0.625rem;
+		gap: var(--space-10);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -117,7 +136,7 @@
 		width: 100%;
 		aspect-ratio: 1;
 		padding: 0;
-		font-size: 1.625rem;
+		font-size: var(--font-size-26);
 		font-weight: 800;
 		color: var(--color-text-muted);
 		background: var(--color-surface);
@@ -134,7 +153,7 @@
 	}
 
 	.letter.learned {
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-primary);
 		border-color: var(--color-primary-dark);
 		box-shadow: 0 4px 0 var(--color-primary-dark);
@@ -158,14 +177,14 @@
 	}
 
 	dialog::backdrop {
-		background: rgb(31 27 46 / 0.5);
+		background: var(--color-backdrop);
 	}
 
 	/* Same layout as the lesson header: ✕ on the left, the label centered on the card. */
 	.card-header {
 		display: flex;
 		align-items: center;
-		margin: -0.5rem -0.75rem 0;
+		margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-12)) 0;
 	}
 
 	.close {
@@ -191,9 +210,9 @@
 		flex: 1;
 		align-items: center;
 		justify-content: center;
-		gap: 0.25rem;
-		margin: 0 2.75rem 0 0;
-		font-size: 0.875rem;
+		gap: var(--space-4);
+		margin: 0 var(--space-44) 0 0;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;

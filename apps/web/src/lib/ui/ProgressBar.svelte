@@ -23,7 +23,7 @@
 		height: 1.125rem;
 		overflow: hidden;
 		background: var(--color-border);
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 	}
 
 	.fill {
@@ -39,11 +39,11 @@
 	.fill::after {
 		content: '';
 		position: absolute;
-		top: 0.25rem;
-		right: 0.5rem;
-		left: 0.5rem;
+		top: var(--space-4);
+		right: var(--space-8);
+		left: var(--space-8);
 		height: 0.25rem;
-		background: rgb(255 255 255 / 0.3);
+		background: var(--color-gloss);
 		border-radius: inherit;
 	}
 </style>

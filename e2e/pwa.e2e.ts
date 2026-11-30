@@ -30,7 +30,7 @@ test('retires the service worker an earlier version installed', async ({ page })
 
 test('links an installable web app manifest', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#43a00e');
+	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#39870c');
 
 	const href = await page.locator('link[rel="manifest"]').getAttribute('href');
 	const manifestUrl = new URL(href ?? '', page.url());

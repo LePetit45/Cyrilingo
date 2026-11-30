@@ -34,8 +34,8 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
-		margin: 0 0 1.5rem -0.75rem;
+		gap: var(--space-4);
+		margin: 0 0 var(--space-24) calc(-1 * var(--space-12));
 	}
 
 	.back {
@@ -54,15 +54,15 @@
 
 	h1 {
 		margin: 0;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		margin-bottom: 1.5rem;
-		padding: 1rem 1.25rem;
+		gap: var(--space-16);
+		margin-bottom: var(--space-24);
+		padding: var(--space-16) var(--space-20);
 		border: 2px solid var(--color-border);
 		border-radius: var(--radius-md);
 		box-shadow: 0 4px 0 var(--color-border-dark);
@@ -79,7 +79,7 @@
 	}
 
 	.name {
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 		font-weight: 900;
 		color: var(--color-primary-dark);
 	}

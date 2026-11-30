@@ -165,14 +165,14 @@
 	.back {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.25rem;
-		margin-bottom: 1rem;
+		gap: var(--space-4);
+		margin-bottom: var(--space-16);
 		text-decoration: none;
 	}
 
 	h1 {
-		margin: 0 0 0.25rem;
-		font-size: 2rem;
+		margin: 0 0 var(--space-4);
+		font-size: var(--font-size-32);
 	}
 
 	.name {
@@ -180,32 +180,32 @@
 	}
 
 	.count {
-		margin: 0 0 1.25rem;
+		margin: 0 0 var(--space-20);
 		font-weight: 700;
 		color: var(--color-text-muted);
 	}
 
 	.loading {
-		margin: 2rem 0;
+		margin: var(--space-32) 0;
 		text-align: center;
 		color: var(--color-text-muted);
 	}
 
 	.actions {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.pair {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	/* Two buttons side by side: smaller text, so they keep to one or two lines. */
 	.pair :global(.button) {
-		padding-inline: 0.75rem;
-		font-size: 0.9375rem;
+		padding-inline: var(--space-12);
+		font-size: var(--font-size-15);
 	}
 
 	.actions :global(.delete) {
@@ -213,12 +213,12 @@
 	}
 
 	section {
-		margin-top: 1.5rem;
+		margin-top: var(--space-24);
 	}
 
 	h2 {
-		margin: 0 0 0.5rem 0.25rem;
-		font-size: 0.875rem;
+		margin: 0 0 var(--space-8) var(--space-4);
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -243,8 +243,8 @@
 	.row {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+		gap: var(--space-16);
+		padding: var(--space-12) var(--space-12) var(--space-12) var(--space-20);
 	}
 
 	.word {
@@ -252,12 +252,12 @@
 		flex: 1;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.25rem 0.75rem;
+		gap: var(--space-4) var(--space-12);
 		min-width: 0;
 	}
 
 	.word :global(.cyrillic) {
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 		font-weight: 800;
 	}
 
@@ -268,7 +268,7 @@
 
 	.meaning {
 		flex-basis: 100%;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		color: var(--color-text-muted);
 	}
 
@@ -296,7 +296,7 @@
 
 	.empty {
 		margin: 0;
-		padding: 1.5rem 1.25rem;
+		padding: var(--space-24) var(--space-20);
 		font-weight: 700;
 		text-align: center;
 		background: var(--color-surface-muted);
@@ -305,12 +305,12 @@
 
 	.problem {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.error {
-		margin: 0.75rem 0 0;
-		padding: 0.75rem 1rem;
+		margin: var(--space-12) 0 0;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -323,7 +323,7 @@
 
 	.status {
 		min-height: 1.5em;
-		margin: 0.75rem 0 0;
+		margin: var(--space-12) 0 0;
 		text-align: center;
 		font-weight: 700;
 		color: var(--color-success-dark);

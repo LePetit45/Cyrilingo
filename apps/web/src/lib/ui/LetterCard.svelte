@@ -82,8 +82,8 @@
 <style>
 	.card {
 		display: grid;
-		gap: 0.75rem;
-		padding: 1rem 1.25rem 1.25rem;
+		gap: var(--space-12);
+		padding: var(--space-16) var(--space-20) var(--space-20);
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);
 		border-radius: var(--radius-lg);
@@ -92,7 +92,7 @@
 
 	.eyebrow {
 		margin: 0;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -104,15 +104,15 @@
 		display: flex;
 		justify-content: center;
 		align-items: baseline;
-		gap: 1.25rem;
+		gap: var(--space-20);
 		margin: 0;
-		font-size: 5rem;
+		font-size: var(--font-size-80);
 		line-height: 1;
 	}
 
 	.taught-as {
-		margin: -0.5rem 0 0;
-		font-size: 1.875rem;
+		margin: calc(-1 * var(--space-8)) 0 0;
+		font-size: var(--font-size-30);
 		font-weight: 900;
 		text-align: center;
 		color: var(--color-accent-dark);
@@ -120,9 +120,9 @@
 
 	/* Some air between the glyphs and the reading box. */
 	.sound {
-		margin-top: 2.0625rem;
-		gap: 0.375rem;
-		padding: 0.625rem 0.875rem 0.75rem;
+		margin-top: var(--space-32);
+		gap: var(--space-6);
+		padding: var(--space-10) var(--space-14) var(--space-12);
 		background: var(--color-surface-muted);
 		border-radius: var(--radius-md);
 	}
@@ -132,11 +132,11 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 0.25rem 0.75rem;
+		gap: var(--space-4) var(--space-12);
 	}
 
 	.sound-text {
-		font-size: 1rem;
+		font-size: var(--font-size-16);
 		line-height: 1.4;
 		text-align: center;
 	}
@@ -147,7 +147,7 @@
 	}
 
 	.phonetic {
-		font-size: 1.75rem;
+		font-size: var(--font-size-28);
 		font-weight: 900;
 		color: var(--color-primary-dark);
 	}
@@ -155,31 +155,31 @@
 	/* Short phone screens: smaller glyphs, so the whole card fits without scrolling. */
 	@media (max-height: 700px) {
 		.card {
-			padding: 0.875rem 1rem 1rem;
+			padding: var(--space-14) var(--space-16) var(--space-16);
 		}
 
 		.glyphs {
-			font-size: 3.5rem;
+			font-size: var(--font-size-56);
 		}
 
 		.sound {
-			margin-top: 0.5rem;
+			margin-top: var(--space-8);
 		}
 	}
 
 	.official {
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		color: var(--color-text-muted);
 	}
 
 	section {
 		display: grid;
-		gap: 0.25rem;
+		gap: var(--space-4);
 	}
 
 	h3 {
 		margin: 0;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -192,7 +192,7 @@
 
 	.examples {
 		display: grid;
-		gap: 0.25rem;
+		gap: var(--space-4);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -202,18 +202,18 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0 0.625rem;
-		font-size: 1.25rem;
+		gap: 0 var(--space-10);
+		font-size: var(--font-size-20);
 		font-weight: 800;
 	}
 
 	.translit {
-		font-size: 1rem;
+		font-size: var(--font-size-16);
 		color: var(--color-primary-dark);
 	}
 
 	.translation {
-		font-size: 1rem;
+		font-size: var(--font-size-16);
 		font-weight: 500;
 		color: var(--color-text-muted);
 	}
@@ -223,14 +223,14 @@
 	}
 
 	.note {
-		padding: 0.75rem;
-		font-size: 0.9375rem;
+		padding: var(--space-12);
+		font-size: var(--font-size-15);
 		background: var(--color-accent-light);
 		border-radius: var(--radius-md);
 	}
 
 	.standard-glyph {
-		font-size: 1.75rem;
+		font-size: var(--font-size-28);
 		font-weight: 800;
 		line-height: 1;
 		vertical-align: -0.1em;

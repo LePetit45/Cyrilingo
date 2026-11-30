@@ -93,8 +93,8 @@
 		display: flex;
 		align-items: center;
 		min-height: 3.5rem;
-		padding: 0.5rem 1rem;
-		font-size: 1.5rem;
+		padding: var(--space-8) var(--space-16);
+		font-size: var(--font-size-24);
 		font-weight: 800;
 		background: var(--color-surface);
 		border: 2px solid var(--color-border-dark);
@@ -106,7 +106,7 @@
 	}
 
 	.placeholder {
-		font-size: 1.125rem;
+		font-size: var(--font-size-18);
 		font-weight: 600;
 		color: var(--color-text-muted);
 	}
@@ -114,7 +114,7 @@
 	.caret {
 		width: 2px;
 		height: 1.6rem;
-		margin-left: 2px;
+		margin-left: var(--space-2);
 		flex: none;
 		background: var(--color-accent);
 		animation: blink 1s steps(1) infinite;
@@ -123,9 +123,9 @@
 	input {
 		width: 100%;
 		min-height: 3.5rem;
-		padding: 0.5rem 1rem;
+		padding: var(--space-8) var(--space-16);
 		font: inherit;
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 		font-weight: 800;
 		color: var(--color-text);
 		background: var(--color-surface);
@@ -134,13 +134,12 @@
 	}
 
 	input::placeholder {
-		font-size: 1.125rem;
+		font-size: var(--font-size-18);
 		font-weight: 600;
 		color: var(--color-text-muted);
 	}
 
 	input:focus {
-		outline: none;
 		border-color: var(--color-accent);
 	}
 
@@ -149,7 +148,7 @@
 	}
 
 	.caret.empty {
-		margin: 0 2px 0 0;
+		margin: 0 var(--space-2) 0 0;
 	}
 
 	@keyframes blink {

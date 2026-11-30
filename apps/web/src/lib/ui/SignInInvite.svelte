@@ -18,8 +18,8 @@
 <style>
 	.invite {
 		display: grid;
-		gap: 1rem;
-		padding: 1.25rem;
+		gap: var(--space-16);
+		padding: var(--space-20);
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);
 		border-radius: var(--radius-md);
@@ -32,6 +32,6 @@
 
 	.actions {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 </style>

@@ -22,7 +22,7 @@
 <style>
 	.field {
 		display: grid;
-		gap: 0.375rem;
+		gap: var(--space-6);
 	}
 
 	label {
@@ -32,9 +32,9 @@
 	input {
 		width: 100%;
 		min-height: 3.25rem;
-		padding: 0.5rem 1rem;
+		padding: var(--space-8) var(--space-16);
 		font: inherit;
-		font-size: 1.125rem;
+		font-size: var(--font-size-18);
 		font-weight: 700;
 		color: var(--color-text);
 		background: var(--color-surface-muted);
@@ -49,7 +49,7 @@
 
 	.hint {
 		margin: 0;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		color: var(--color-text-muted);
 	}
 </style>

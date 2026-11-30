@@ -41,16 +41,16 @@
 	.button {
 		--bg: var(--color-primary);
 		--edge: var(--color-primary-dark);
-		--fg: #fff;
+		--fg: var(--color-text-inverse);
 
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.5rem;
+		gap: var(--space-8);
 		min-height: 3.25rem;
-		padding: 0.75rem 1.5rem;
-		/* 19px bold counts as large text for contrast (WCAG: 14pt bold). */
-		font-size: 1.1875rem;
+		padding: var(--space-12) var(--space-24);
+		/* White on the fills, 4.5:1 or more at any size (SPEC.md › Contrast). */
+		font-size: var(--font-size-19);
 		font-weight: 800;
 		letter-spacing: 0.06em;
 		line-height: 1.2;

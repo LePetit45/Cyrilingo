@@ -61,7 +61,7 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: var(--space-12);
 		min-height: 3rem;
 	}
 
@@ -85,7 +85,7 @@
 	/* Centered on the screen: the ✕ button on the left is balanced by the same space on the right. */
 	.label {
 		flex: 1;
-		margin: 0 3.5rem 0 0;
+		margin: 0 var(--space-56) 0 0;
 		font-weight: 800;
 		text-align: center;
 		color: var(--color-text-muted);

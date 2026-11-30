@@ -96,7 +96,7 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		gap: 1rem;
+		gap: var(--space-16);
 	}
 
 	/* Centered in the space between the header and the bottom bar. */

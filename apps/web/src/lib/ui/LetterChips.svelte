@@ -22,15 +22,15 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.5rem;
+		gap: var(--space-8);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	li {
-		padding: 0.125rem 0.75rem;
-		font-size: 1.625rem;
+		padding: var(--space-2) var(--space-12);
+		font-size: var(--font-size-26);
 		font-weight: 800;
 		border: 2px solid var(--color-border);
 		border-radius: var(--radius-sm);

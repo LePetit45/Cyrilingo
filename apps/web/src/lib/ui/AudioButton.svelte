@@ -44,7 +44,7 @@
 	.buttons {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--space-8);
 	}
 
 	.audio {
@@ -52,7 +52,7 @@
 		place-items: center;
 		width: 4.25rem;
 		height: 3rem;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-primary);
 		border: none;
 		border-radius: var(--radius-md);

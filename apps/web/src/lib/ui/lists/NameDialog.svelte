@@ -77,7 +77,7 @@
 <style>
 	dialog {
 		width: min(calc(100% - 2rem), 400px);
-		padding: 1.5rem;
+		padding: var(--space-24);
 		color: var(--color-text);
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);
@@ -86,22 +86,22 @@
 	}
 
 	dialog::backdrop {
-		background: rgb(31 27 46 / 0.45);
+		background: var(--color-backdrop);
 	}
 
 	form {
 		display: grid;
-		gap: 1rem;
+		gap: var(--space-16);
 	}
 
 	h2 {
 		margin: 0;
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 	}
 
 	.error {
 		margin: 0;
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -114,6 +114,6 @@
 
 	.actions {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 </style>

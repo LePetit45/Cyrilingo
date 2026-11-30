@@ -126,9 +126,9 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1rem;
+		gap: var(--space-16);
 		margin: auto 0;
-		padding: 1.5rem 0;
+		padding: var(--space-24) 0;
 		text-align: center;
 	}
 
@@ -137,7 +137,7 @@
 		place-items: center;
 		width: 9rem;
 		height: 9rem;
-		margin-bottom: 0.5rem;
+		margin-bottom: var(--space-8);
 		background: var(--color-gold-light);
 		border-radius: 50%;
 		animation: pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -145,28 +145,27 @@
 
 	h1 {
 		margin: 0;
-		outline: none;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 		color: var(--color-gold-ink);
 	}
 
 	.subtitle {
-		margin: -0.5rem 0 0;
+		margin: calc(-1 * var(--space-8)) 0 0;
 		font-weight: 700;
 		color: var(--color-text-muted);
 	}
 
 	.stats {
 		display: flex;
-		gap: 0.875rem;
+		gap: var(--space-14);
 		width: 100%;
 		max-width: 22rem;
-		margin-top: 0.5rem;
+		margin-top: var(--space-8);
 	}
 
 	.missed h2 {
-		margin: 0 0 0.5rem;
-		font-size: 1rem;
+		margin: 0 0 var(--space-8);
+		font-size: var(--font-size-16);
 		color: var(--color-text-muted);
 	}
 

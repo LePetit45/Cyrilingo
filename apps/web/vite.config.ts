@@ -10,7 +10,9 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
+			// An unknown address (a mistyped lesson id…) gets the app's own error page
+			// (src/routes/+error.svelte) through this page, served by Nginx for any 404.
+			adapter: adapter({ fallback: '404.html' }),
 			// The app no longer works offline (SPEC.md › D37): src/service-worker only retires the
 			// worker earlier versions installed, so new visitors must not register it.
 			serviceWorker: { register: false }

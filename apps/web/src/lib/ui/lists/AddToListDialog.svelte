@@ -231,9 +231,9 @@
 		max-height: calc(100dvh - 2rem);
 		/* Held near the top rather than centered: a list created here makes it taller, and a
 		   centered dialog would jump up. */
-		margin-top: max(1rem, 6dvh);
+		margin-top: max(var(--space-16), 6dvh);
 		margin-bottom: auto;
-		padding: 1.5rem;
+		padding: var(--space-24);
 		color: var(--color-text);
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);
@@ -243,11 +243,11 @@
 
 	dialog[open] {
 		display: grid;
-		gap: 1rem;
+		gap: var(--space-16);
 	}
 
 	dialog::backdrop {
-		background: rgb(31 27 46 / 0.45);
+		background: var(--color-backdrop);
 	}
 
 	h2,
@@ -256,24 +256,24 @@
 	}
 
 	h2 {
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 	}
 
 	.word {
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 		font-weight: 900;
 		text-align: center;
 	}
 
 	.muted {
-		margin-bottom: 0.5rem;
+		margin-bottom: var(--space-8);
 		color: var(--color-text-muted);
 	}
 
 	ul {
 		display: grid;
-		gap: 0.5rem;
-		margin: 0 0 1rem;
+		gap: var(--space-8);
+		margin: 0 0 var(--space-16);
 		padding: 0;
 		list-style: none;
 	}
@@ -281,10 +281,10 @@
 	.choice {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: var(--space-12);
 		width: 100%;
 		min-height: 3.25rem;
-		padding: 0.5rem 1rem;
+		padding: var(--space-8) var(--space-16);
 		font-weight: 800;
 		text-align: left;
 		color: var(--color-text);
@@ -334,7 +334,7 @@
 	}
 
 	.count {
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 700;
 		color: var(--color-text-muted);
 	}
@@ -345,7 +345,7 @@
 
 	.action {
 		flex: none;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 800;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
@@ -357,7 +357,7 @@
 	}
 
 	.error {
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -371,7 +371,7 @@
 	.rename {
 		flex: 1;
 		min-width: 0;
-		padding: 0.25rem 0.5rem;
+		padding: var(--space-4) var(--space-8);
 		font: inherit;
 		font-weight: 800;
 		color: var(--color-text);

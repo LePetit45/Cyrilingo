@@ -88,13 +88,13 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
-		margin: 0 0 1.5rem -0.75rem;
+		gap: var(--space-4);
+		margin: 0 0 var(--space-24) calc(-1 * var(--space-12));
 	}
 
 	h1 {
 		margin: 0;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.back {
@@ -113,7 +113,7 @@
 
 	.content {
 		display: grid;
-		gap: 1.5rem;
+		gap: var(--space-24);
 	}
 
 	p {
@@ -121,7 +121,7 @@
 	}
 
 	.error {
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -129,7 +129,7 @@
 	}
 
 	.notice {
-		padding: 1rem 1.25rem;
+		padding: var(--space-16) var(--space-20);
 		font-weight: 700;
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);
@@ -143,6 +143,6 @@
 
 	.actions {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 </style>

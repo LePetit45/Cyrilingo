@@ -107,8 +107,8 @@
 <style>
 	.message {
 		display: grid;
-		gap: 1rem;
-		padding-top: 3rem;
+		gap: var(--space-16);
+		padding-top: var(--space-48);
 		text-align: center;
 	}
 
@@ -118,7 +118,7 @@
 	}
 
 	.error {
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -126,7 +126,7 @@
 	}
 
 	.loading {
-		margin: 3rem 0;
+		margin: var(--space-48) 0;
 		text-align: center;
 		color: var(--color-text-muted);
 	}
