@@ -14,26 +14,26 @@ const SPEC_GROUPS: Record<SectionId, string> = {
 };
 
 describe('LESSONS', () => {
-	it('has 10 lessons with unique ids and 3 distinct letters each', () => {
+	it('[AC-1] has 10 lessons with unique ids and 3 distinct letters each', () => {
 		expect(LESSONS).toHaveLength(10);
 		expect(new Set(LESSONS.map((lesson) => lesson.id)).size).toBe(10);
 		for (const lesson of LESSONS) expect(new Set(lesson.letters).size).toBe(3);
 	});
 
-	it('introduces every letter in exactly one lesson', () => {
+	it('[AC-1] introduces every letter in exactly one lesson', () => {
 		const introduced = LESSONS.flatMap((lesson) => lesson.letters);
 		expect(introduced).toHaveLength(30);
 		expect([...introduced].sort()).toEqual([...BULGARIAN_ALPHABET].sort());
 	});
 
-	it('follows the section order with 2 + 2 + 3 + 3 lessons', () => {
+	it('[AC-1] follows the section order with 2 + 2 + 3 + 3 lessons', () => {
 		const sections = LESSONS.map((lesson) => lesson.section);
 		expect(sections).toEqual(
 			SECTION_IDS.flatMap((id, index) => Array<SectionId>([2, 2, 3, 3][index]).fill(id))
 		);
 	});
 
-	it('puts the letters of each spec group in its section', () => {
+	it('[AC-1] puts the letters of each spec group in its section', () => {
 		for (const section of SECTION_IDS) {
 			const letters = LESSONS.filter((lesson) => lesson.section === section).flatMap(
 				(lesson) => lesson.letters

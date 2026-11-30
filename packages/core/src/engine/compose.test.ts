@@ -30,12 +30,12 @@ function lettersShown(question: Question): BulgarianLetter[] {
 }
 
 describe('composeLesson', () => {
-	it('has 9 questions on the new letters, 3 mixed readings, then up to 4 review questions', () => {
+	it('[AC-3] has 9 questions on the new letters, 3 mixed readings, then up to 4 review questions', () => {
 		const sizes = LESSONS.map((lesson) => composeLesson(lesson.id, seededRandom(1)).length);
 		expect(sizes).toEqual([12, 15, 16, 16, 16, 16, 16, 16, 16, 16]);
 	});
 
-	it('takes every new letter through the three exercise types', () => {
+	it('[AC-3] takes every new letter through the three exercise types', () => {
 		for (const lesson of LESSONS) {
 			for (const seed of SEEDS) {
 				const questions = composeLesson(lesson.id, seededRandom(seed)).slice(0, 9);
@@ -53,7 +53,7 @@ describe('composeLesson', () => {
 		}
 	});
 
-	it('follows with readings mixing new and earlier letters', () => {
+	it('[AC-3] follows with readings mixing new and earlier letters', () => {
 		for (const lesson of LESSONS.slice(1)) {
 			for (const seed of SEEDS) {
 				const mixed = composeLesson(lesson.id, seededRandom(seed)).slice(9, 12);
@@ -88,7 +88,7 @@ describe('composeLesson', () => {
 		expect(shared.length).toBeLessThan(first.length / 2);
 	});
 
-	it('ends with review questions on earlier letters', () => {
+	it('[AC-3] ends with review questions on earlier letters', () => {
 		for (const seed of SEEDS) {
 			const review = composeLesson('l7', seededRandom(seed)).slice(12);
 			const earlier = lettersKnownIn('l6');
@@ -96,7 +96,7 @@ describe('composeLesson', () => {
 		}
 	});
 
-	it('only reads known letters, and never repeats a reading', () => {
+	it('[AC-2] only reads known letters, and never repeats a reading', () => {
 		for (const lesson of LESSONS) {
 			for (const seed of SEEDS) {
 				const questions = composeLesson(lesson.id, seededRandom(seed));
@@ -140,7 +140,7 @@ describe('reviewLetters', () => {
 	const lessonOf = (letter: BulgarianLetter) =>
 		LESSONS.findIndex((lesson) => lesson.letters.includes(letter));
 
-	it('has nothing to review in the first lesson', () => {
+	it('[AC-3] has nothing to review in the first lesson', () => {
 		expect(reviewLetters('l1', seededRandom(1))).toEqual([]);
 	});
 
@@ -160,11 +160,11 @@ describe('reviewLetters', () => {
 });
 
 describe('composeFreeReview', () => {
-	it('is empty before any lesson is completed', () => {
+	it('[AC-7] is empty before any lesson is completed', () => {
 		expect(composeFreeReview([], seededRandom(1))).toEqual([]);
 	});
 
-	it('asks 12 questions on letters of completed lessons', () => {
+	it('[AC-7] asks 12 questions on letters of completed lessons', () => {
 		for (const seed of SEEDS) {
 			const questions = composeFreeReview(['l2', 'l5'], seededRandom(seed));
 			expect(questions).toHaveLength(FREE_REVIEW_COUNT);
@@ -224,7 +224,7 @@ describe('composeListReview', () => {
 });
 
 describe('composeExam', () => {
-	it('asks one question per letter', () => {
+	it('[AC-6] asks one question per letter', () => {
 		for (const seed of SEEDS) {
 			const questions = composeExam(seededRandom(seed));
 			expect(questions).toHaveLength(EXAM_QUESTION_COUNT);
