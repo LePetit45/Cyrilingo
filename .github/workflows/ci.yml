@@ -39,7 +39,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check
-      - run: npm run test:unit -- --run
+      - run: npm run coverage
+      - run: npm run ac:check
 
   e2e:
     name: End-to-end tests
