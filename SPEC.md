@@ -557,11 +557,7 @@ Local development: a PostgreSQL server of one's own at `DATABASE_URL`, then `npm
 
 ## Traceability
 
-Each acceptance criterion id, and the test whose title names it. Filled in as the tests are written; `npm run ac:check` fails when an id has no test, so this table cannot quietly go stale.
-
-| Criterion  | Test            |
-| ---------- | --------------- |
-| AC-1–AC-77 | not written yet |
+`npm run ac:check` is the traceability check: it fails when an acceptance criterion of this file has no test whose title contains its id. To find the tests of a criterion, search the test titles for its id.
 
 ## Spec vs result
 
