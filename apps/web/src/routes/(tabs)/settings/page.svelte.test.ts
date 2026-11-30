@@ -173,3 +173,24 @@ describe('settings page, signed in', () => {
 		expect(api.resetProgress).toHaveBeenCalledTimes(2);
 	});
 });
+
+describe('settings page, language', () => {
+	beforeEach(() => asGuest());
+
+	it('[AC-65] switches the interface at once, each language named in itself', async () => {
+		await render(SettingsPage);
+		await expect.element(page.getByRole('radio', { name: 'Français' })).toBeChecked();
+		// Each name is tagged with its own language, for screen readers.
+		expect(document.querySelector('label[lang="en"]')?.textContent?.trim()).toBe('English');
+		expect(document.querySelector('label[lang="fr"]')?.textContent?.trim()).toBe('Français');
+
+		await page.getByRole('radio', { name: 'English' }).click();
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
+		await expect.element(page.getByRole('radiogroup', { name: 'Language' })).toBeVisible();
+		expect(app.settings.language).toBe('en');
+
+		await page.getByRole('radio', { name: 'Français' }).click();
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Réglages');
+		expect(app.settings.language).toBe('fr');
+	});
+});

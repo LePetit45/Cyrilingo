@@ -5,12 +5,11 @@ import { expect, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { BULGARIAN_ALPHABET, type BulgarianLetter } from '@cyrilingo/core/alphabet.js';
 import { LETTERS } from '@cyrilingo/core/content/letters.js';
-import { content } from '@cyrilingo/core/content/i18n/index.js';
 import { EMPTY_PROGRESS, type Progress, type Settings } from '@cyrilingo/core/progress.js';
 import { lettersIn } from '@cyrilingo/core/reading.js';
 import { api, type Account, type WordList } from '#lib/api/client.js';
 import { ACCOUNT, ok, wordList } from '#lib/api/testing.js';
-import { m } from '#lib/i18n/index.js';
+import { content, currentLocale, m } from '#lib/i18n/index.js';
 import { account } from '../state/account.svelte.js';
 import { app } from '../state/app.svelte.js';
 
@@ -19,12 +18,21 @@ export function at(path: string) {
 	(appPage as unknown as { url: URL }).url = new URL(path, 'http://localhost');
 }
 
-/** A returning guest, past the welcome screen, with this progress. */
+/**
+ * A returning guest, past the welcome screen, with this progress. The interface follows the
+ * browser's language (French: vitest.components.config.ts) unless the settings say otherwise.
+ */
 export function asGuest(progress: Progress = EMPTY_PROGRESS, settings: Partial<Settings> = {}) {
 	account.email = null;
 	account.details = null;
 	app.replaceProgress(progress);
-	app.updateSettings({ sound: true, soundEffects: true, welcomed: true, ...settings });
+	app.updateSettings({
+		sound: true,
+		soundEffects: true,
+		welcomed: true,
+		language: null,
+		...settings
+	});
 }
 
 /** A signed-in learner whose account the API already described. */
@@ -66,13 +74,14 @@ export async function giveRightAnswer() {
 	if (prompt === collapse(m.question.letterToSound)) {
 		await choose(content.letters[letterShown(shown)].phonetic);
 	} else if (prompt === collapse(m.question.soundToLetter)) {
-		const sound = shown.replace(/[«»\s]/g, '');
+		const sound = shown.replace(/[«»“”\s]/g, '');
 		const letter = BULGARIAN_ALPHABET.find((each) => content.letters[each].phonetic === sound)!;
 		await choose(glyphOf(letter));
 	} else {
+		// Spelled the way of the interface language: « j » for Ж in French, « zh » in English.
 		await typeAnswer(
 			lettersIn(shown)
-				.map((letter) => LETTERS[letter].accepted[0])
+				.map((letter) => LETTERS[letter].spellings[currentLocale()][0])
 				.join('')
 		);
 	}
