@@ -1,6 +1,8 @@
 // Runs before every component test file, in the browser (vitest.components.config.ts). Test code
 // only.
 import { beforeEach, vi } from 'vitest';
+// The design tokens: component styles use only var(--…), so without them a layout breaks.
+import '../../../app.css';
 
 // Muted, like the end-to-end tests (e2e/test.ts): no Web Audio, recordings never play.
 Object.defineProperty(window, 'AudioContext', { value: undefined, configurable: true });
