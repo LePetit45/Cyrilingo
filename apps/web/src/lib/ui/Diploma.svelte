@@ -43,8 +43,8 @@
 		position: relative;
 		display: grid;
 		justify-items: center;
-		gap: 0.375rem;
-		padding: 2rem 1.25rem 1.5rem;
+		gap: var(--space-6);
+		padding: var(--space-32) var(--space-20) var(--space-24);
 		text-align: center;
 		background: var(--color-gold-light);
 		border: 3px solid var(--color-gold);
@@ -60,7 +60,7 @@
 	}
 
 	.school {
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -68,11 +68,11 @@
 	}
 
 	h1 {
-		margin: 0.25rem 0 0.5rem;
-		font-size: 2.5rem;
+		margin: var(--space-4) 0 var(--space-8);
+		font-size: var(--font-size-40);
 		letter-spacing: 0.04em;
-		color: var(--color-primary);
-		text-shadow: 0 3px 0 var(--color-primary-dark);
+		color: var(--color-primary-dark);
+		text-shadow: 0 3px 0 var(--color-gold);
 	}
 
 	.small {
@@ -82,14 +82,14 @@
 
 	.name {
 		max-width: 100%;
-		font-size: 2.25rem;
+		font-size: var(--font-size-36);
 		font-weight: 900;
 		overflow-wrap: anywhere;
 		border-bottom: 2px dashed var(--color-gold);
 	}
 
 	.title {
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 		font-weight: 900;
 		line-height: 1.2;
 		color: var(--color-newcomers-dark);
@@ -100,8 +100,8 @@
 		align-items: center;
 		justify-content: space-between;
 		width: 100%;
-		margin-top: 1rem;
-		font-size: 0.875rem;
+		margin-top: var(--space-16);
+		font-size: var(--font-size-14);
 		color: var(--color-text-muted);
 	}
 
@@ -110,7 +110,7 @@
 		place-items: center;
 		width: 4rem;
 		height: 4rem;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-error);
 		border-radius: 50%;
 		box-shadow:
@@ -120,30 +120,29 @@
 	}
 
 	.footer :global(.signature) {
-		font-size: 1.25rem;
+		font-size: var(--font-size-20);
 		font-style: italic;
 		font-weight: 800;
 	}
 
 	.field {
 		display: grid;
-		gap: 0.375rem;
-		margin-top: 1.5rem;
+		gap: var(--space-6);
+		margin-top: var(--space-24);
 		font-weight: 700;
 	}
 
 	input {
 		min-height: 3.25rem;
-		padding: 0.5rem 1rem;
+		padding: var(--space-8) var(--space-16);
 		font: inherit;
-		font-size: 1.25rem;
+		font-size: var(--font-size-20);
 		background: var(--color-surface);
 		border: 2px solid var(--color-border-dark);
 		border-radius: var(--radius-md);
 	}
 
 	input:focus {
-		outline: none;
 		border-color: var(--color-accent);
 	}
 

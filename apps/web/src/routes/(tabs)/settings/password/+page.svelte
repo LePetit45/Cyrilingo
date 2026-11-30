@@ -81,13 +81,13 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
-		margin: 0 0 1.5rem -0.75rem;
+		gap: var(--space-4);
+		margin: 0 0 var(--space-24) calc(-1 * var(--space-12));
 	}
 
 	h1 {
 		margin: 0;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.back {
@@ -106,13 +106,13 @@
 
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: var(--space-20);
 	}
 
 	.error,
 	.saved {
 		margin: 0;
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		border-radius: var(--radius-sm);
 	}

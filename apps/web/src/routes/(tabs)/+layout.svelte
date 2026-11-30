@@ -22,7 +22,8 @@
 		max-width: var(--column-width);
 		margin: 0 auto;
 		overflow-x: clip;
-		padding: 1.5rem 1rem calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + 2rem);
+		padding: var(--space-24) var(--space-16)
+			calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-32));
 	}
 
 	/* Centered in the space right of the sidebar. */
@@ -33,7 +34,7 @@
 			margin-left: calc(
 				var(--sidebar-width) + max(0px, (100% - var(--sidebar-width) - var(--content-width)) / 2)
 			);
-			padding: 1.5rem 0 3rem;
+			padding: var(--space-24) 0 var(--space-48);
 		}
 	}
 

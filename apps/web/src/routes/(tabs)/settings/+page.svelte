@@ -259,19 +259,19 @@
 
 <style>
 	h1 {
-		margin: 0 0 1.5rem;
-		font-size: 2rem;
+		margin: 0 0 var(--space-24);
+		font-size: var(--font-size-32);
 	}
 
 	section {
 		display: grid;
-		gap: 0.5rem;
-		margin-bottom: 1.5rem;
+		gap: var(--space-8);
+		margin-bottom: var(--space-24);
 	}
 
 	h2 {
-		margin: 0 0 0 0.25rem;
-		font-size: 0.875rem;
+		margin: 0 0 0 var(--space-4);
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -295,9 +295,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: var(--space-16);
 		min-height: 3.5rem;
-		padding: 0.75rem 1.25rem;
+		padding: var(--space-12) var(--space-20);
 		font: inherit;
 		font-weight: 800;
 		text-align: left;
@@ -331,12 +331,12 @@
 		flex-direction: column;
 		align-items: flex-start;
 		justify-content: center;
-		gap: 0.125rem;
+		gap: var(--space-2);
 		cursor: default;
 	}
 
 	.label {
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 700;
 		color: var(--color-text-muted);
 	}
@@ -352,7 +352,7 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--space-8);
 	}
 
 	.help {
@@ -366,7 +366,7 @@
 		height: 1.5rem;
 		padding: 0;
 		font: inherit;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		color: var(--color-text-muted);
 		background: var(--color-surface);
@@ -377,14 +377,14 @@
 
 	.tooltip {
 		position: absolute;
-		top: calc(100% + 0.5rem);
+		top: calc(100% + var(--space-8));
 		left: 0;
 		z-index: 1;
 		display: none;
 		width: max-content;
 		max-width: min(20rem, 100%);
-		padding: 0.625rem 0.875rem;
-		font-size: 0.875rem;
+		padding: var(--space-10) var(--space-14);
+		font-size: var(--font-size-14);
 		font-weight: 700;
 		color: var(--color-surface);
 		background: var(--color-text);
@@ -394,7 +394,7 @@
 	/* The address, on a line of its own, wraps anywhere rather than widening the bubble. */
 	.address {
 		display: block;
-		margin-top: 0.375rem;
+		margin-top: var(--space-6);
 		overflow-wrap: anywhere;
 	}
 
@@ -408,8 +408,8 @@
 	.key-row {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.5rem;
+		gap: var(--space-8);
+		padding: var(--space-8);
 	}
 
 	/* The key is long and has no spaces: it scrolls inside its field instead of widening the page. */
@@ -418,9 +418,9 @@
 		width: 100%;
 		min-width: 0;
 		min-height: 2.75rem;
-		padding: 0.25rem 0.75rem;
+		padding: var(--space-4) var(--space-12);
 		font-family: var(--font-mono);
-		font-size: 1rem;
+		font-size: var(--font-size-16);
 		color: var(--color-text);
 		background: var(--color-surface-muted);
 		border: 2px solid transparent;
@@ -441,9 +441,9 @@
 	.key-button {
 		flex: none;
 		min-height: 2.75rem;
-		padding: 0 0.875rem;
+		padding: 0 var(--space-14);
 		font: inherit;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		font-weight: 800;
 		color: var(--color-accent-dark);
 		background: var(--color-surface);
@@ -469,8 +469,8 @@
 	}
 
 	.invite {
-		gap: 1rem;
-		padding: 1.25rem;
+		gap: var(--space-16);
+		padding: var(--space-20);
 	}
 
 	.invite > :global(* + *) {
@@ -484,12 +484,12 @@
 
 	.actions {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.error {
 		margin: 0;
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);

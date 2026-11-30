@@ -88,7 +88,7 @@
 	.read-aloud {
 		display: grid;
 		justify-items: center;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.mic {
@@ -97,7 +97,7 @@
 		place-items: center;
 		width: 6rem;
 		height: 6rem;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-accent);
 		border: none;
 		border-radius: 50%;
@@ -138,8 +138,8 @@
 	.spinner {
 		width: 2.25rem;
 		height: 2.25rem;
-		border: 4px solid rgb(255 255 255 / 40%);
-		border-top-color: #fff;
+		border: 4px solid var(--color-gloss);
+		border-top-color: var(--color-text-inverse);
 		border-radius: 50%;
 		animation: spin 0.8s linear infinite;
 	}

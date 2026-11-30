@@ -46,15 +46,15 @@
 <style>
 	.keyboard {
 		display: grid;
-		gap: 0.4rem;
-		padding: 0.5rem 0.25rem 0;
+		gap: var(--space-6);
+		padding: var(--space-8) var(--space-4) 0;
 		user-select: none;
 	}
 
 	.row {
 		display: flex;
 		justify-content: center;
-		gap: 0.3rem;
+		gap: var(--space-4);
 	}
 
 	.key {
@@ -64,7 +64,7 @@
 		min-width: 0;
 		height: 3rem;
 		padding: 0;
-		font-size: 1.375rem;
+		font-size: var(--font-size-22);
 		font-weight: 700;
 		color: var(--color-text);
 		background: var(--color-surface);

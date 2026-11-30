@@ -170,7 +170,7 @@
 		--tone: var(--color-success-dark);
 
 		display: grid;
-		gap: 0.875rem;
+		gap: var(--space-14);
 		max-width: var(--footer-width);
 		margin: 0 auto;
 		color: var(--tone);
@@ -186,7 +186,7 @@
 
 	.details {
 		display: grid;
-		gap: 0.5rem;
+		gap: var(--space-8);
 	}
 
 	p {
@@ -196,8 +196,8 @@
 	.title {
 		display: flex;
 		align-items: center;
-		gap: 0.625rem;
-		font-size: 1.5rem;
+		gap: var(--space-10);
+		font-size: var(--font-size-24);
 		font-weight: 900;
 	}
 
@@ -214,8 +214,8 @@
 	.reading {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		font-size: 1.75rem;
+		gap: var(--space-12);
+		font-size: var(--font-size-28);
 		font-weight: 900;
 		color: var(--color-text);
 	}
@@ -223,7 +223,7 @@
 	.letter {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.answer,
@@ -235,23 +235,23 @@
 	}
 
 	.feedback :global(.heard-text) {
-		font-size: 1.25rem;
+		font-size: var(--font-size-20);
 		font-weight: 900;
 		color: var(--tone);
 	}
 
 	.answer strong {
-		font-size: 1.25rem;
+		font-size: var(--font-size-20);
 		color: var(--tone);
 	}
 
 	.official {
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		color: var(--color-text-muted);
 	}
 
 	.feedback :global(.glyph) {
-		font-size: 1.5rem;
+		font-size: var(--font-size-24);
 		font-weight: 900;
 	}
 
@@ -261,11 +261,11 @@
 	}
 
 	.run.wrong {
-		padding: 0 0.15em;
-		margin: 0 0.05em;
-		color: #fff;
+		padding: 0 var(--space-letter-padding);
+		margin: 0 var(--space-letter-gap);
+		color: var(--color-text-inverse);
 		background: var(--color-error);
-		border-radius: 4px;
+		border-radius: var(--radius-xs);
 	}
 
 	/* Letters left out: a narrow empty mark where they belong. */
@@ -281,9 +281,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		gap: 0.375rem;
-		padding: 0.375rem 0.75rem;
-		font-size: 0.9375rem;
+		gap: var(--space-6);
+		padding: var(--space-6) var(--space-12);
+		font-size: var(--font-size-15);
 		font-weight: 800;
 		color: var(--tone);
 		background: var(--color-surface);
@@ -296,7 +296,7 @@
 		.feedback {
 			grid-template-columns: 1fr auto;
 			align-items: center;
-			gap: 2rem;
+			gap: var(--space-32);
 		}
 
 		.continue {

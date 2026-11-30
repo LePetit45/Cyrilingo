@@ -60,8 +60,8 @@
 <style>
 	.empty {
 		display: grid;
-		gap: 1rem;
-		padding-top: 3rem;
+		gap: var(--space-16);
+		padding-top: var(--space-48);
 		text-align: center;
 	}
 

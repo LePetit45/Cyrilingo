@@ -97,13 +97,13 @@
 	header {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
-		margin: 0 0 0.75rem -0.75rem;
+		gap: var(--space-4);
+		margin: 0 0 var(--space-12) calc(-1 * var(--space-12));
 	}
 
 	h1 {
 		margin: 0;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.back {
@@ -121,22 +121,22 @@
 	}
 
 	.intro {
-		margin: 0 0 1.5rem;
+		margin: 0 0 var(--space-24);
 		color: var(--color-text-muted);
 	}
 
 	/* Its label holds on one line down to 320px wide; on white, it needs no large-text size. */
 	:global(.button.google) {
-		padding-inline: 1rem;
-		font-size: 1rem;
+		padding-inline: var(--space-16);
+		font-size: var(--font-size-16);
 	}
 
 	/* « ou » between two rules. */
 	.or {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		margin: 1.25rem 0;
+		gap: var(--space-16);
+		margin: var(--space-20) 0;
 		font-weight: 800;
 		color: var(--color-text-muted);
 	}
@@ -150,12 +150,12 @@
 
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: var(--space-20);
 	}
 
 	.error {
 		margin: 0;
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -167,7 +167,7 @@
 	}
 
 	.switch {
-		margin: 1.5rem 0 0;
+		margin: var(--space-24) 0 0;
 		text-align: center;
 		color: var(--color-text-muted);
 	}

@@ -2,43 +2,11 @@ import type { Browser, Page } from '@playwright/test';
 import { newEmail, signUp } from './accounts.js';
 import { answerCorrectly, typeAnswer } from './answers.js';
 import { e2eQuery } from './database.js';
+import { apiLists, createList } from './lists.js';
 import { skipWelcome } from './storage.js';
 import { expect, mute, ownClientHeaders, test } from './test.js';
 
 // Personal word lists (SPEC.md › Word lists and authorization).
-
-/** The API refuses changes from another origin (AC-21): the app's own, as Playwright serves it. */
-const ORIGIN = 'http://localhost:4173';
-
-interface ApiList {
-	id: string;
-	name: string;
-	words: { cyrillic: string }[];
-}
-
-/** Creates a list with these words through the API, as the signed-in learner of the page. */
-async function createList(page: Page, name: string, words: string[] = []): Promise<string> {
-	const created = await page.request.post('/api/word-lists', {
-		data: { name },
-		headers: { Origin: ORIGIN }
-	});
-	expect(created.status()).toBe(201);
-	const { id } = (await created.json()) as ApiList;
-	for (const word of words) {
-		const added = await page.request.post(`/api/word-lists/${id}/words`, {
-			data: { word },
-			headers: { Origin: ORIGIN }
-		});
-		expect(added.status()).toBe(201);
-	}
-	return id;
-}
-
-async function apiLists(page: Page): Promise<ApiList[]> {
-	return (await page.request
-		.get('/api/word-lists')
-		.then((response) => response.json())) as ApiList[];
-}
 
 async function signedUp(page: Page, browserName: string) {
 	await skipWelcome(page);

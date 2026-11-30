@@ -20,7 +20,16 @@ export const fr = {
 		cancel: 'Annuler',
 		continue: 'Continuer',
 		listen: 'Écouter',
-		listenSlowly: 'Écouter lentement'
+		listenSlowly: 'Écouter lentement',
+		loading: 'Chargement…'
+	},
+	/** The page shown for an unknown address or an unexpected failure (SPEC.md › Four states). */
+	errorPage: {
+		title: 'Oups !',
+		notFound: 'Cette page n’existe pas. Vérifie l’adresse, ou reviens au parcours.',
+		lessonNotFound: 'Cette leçon n’existe pas. Choisis-en une sur le parcours.',
+		unexpected: 'Une erreur inattendue est survenue. Recharge la page, ou reviens au parcours.',
+		backHome: 'Retour au parcours'
 	},
 	welcome: {
 		title: 'Bienvenue sur Cyrilingo !',
@@ -233,7 +242,8 @@ export const fr = {
 		learnedCount: (count: number, total: number) =>
 			`${count} lettre${count > 1 ? 's' : ''} apprise${count > 1 ? 's' : ''} sur ${total}`,
 		learned: 'apprise',
-		notLearned: 'pas encore apprise'
+		notLearned: 'pas encore apprise',
+		none: 'Aucune lettre apprise pour l’instant.'
 	},
 	settings: {
 		title: 'Réglages',

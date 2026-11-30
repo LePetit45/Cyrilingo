@@ -25,8 +25,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1.25rem;
-		padding-top: 1.5rem;
+		gap: var(--space-20);
+		padding-top: var(--space-24);
 		text-align: center;
 	}
 
@@ -35,32 +35,32 @@
 		place-items: center;
 		width: 7rem;
 		height: 7rem;
-		font-size: 3.5rem;
+		font-size: var(--font-size-56);
 		font-weight: 900;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-primary);
-		border-radius: 2rem;
+		border-radius: var(--radius-xl);
 		box-shadow: 0 7px 0 var(--color-primary-dark);
 		transform: rotate(-6deg);
 		animation: wobble 2.4s ease-in-out infinite;
 	}
 
 	h1 {
-		margin: 0.5rem 0 0;
-		font-size: 2rem;
+		margin: var(--space-8) 0 0;
+		font-size: var(--font-size-32);
 	}
 
 	ol {
 		display: grid;
-		gap: 0.75rem;
-		margin: 0 0 0.5rem;
+		gap: var(--space-12);
+		margin: 0 0 var(--space-8);
 		padding: 0;
 		list-style: none;
 		counter-reset: line;
 	}
 
 	li {
-		padding: 0.875rem 1rem;
+		padding: var(--space-14) var(--space-16);
 		font-weight: 600;
 		background: var(--color-surface);
 		border: 2px solid var(--color-border);

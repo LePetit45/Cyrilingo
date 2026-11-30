@@ -36,7 +36,7 @@
 		position: fixed;
 		inset: auto 0 0;
 		z-index: 5;
-		padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+		padding: var(--space-16) var(--space-16) calc(var(--space-16) + env(safe-area-inset-bottom));
 		background: var(--color-bg);
 		border-top: 2px solid var(--color-border);
 	}
@@ -65,7 +65,7 @@
 
 	.actions {
 		display: flex;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.actions :global(.grow) {
@@ -75,8 +75,8 @@
 	/* Dark text on white reads fine smaller. Alone, it takes the whole width on phones. */
 	.actions :global(.side) {
 		flex: 1;
-		padding-inline: 1rem;
-		font-size: 1rem;
+		padding-inline: var(--space-16);
+		font-size: var(--font-size-16);
 		white-space: nowrap;
 	}
 
@@ -87,8 +87,8 @@
 	@media (min-width: 900px) {
 		.bar {
 			--footer-width: 60rem;
-			padding-top: 1.5rem;
-			padding-bottom: 1.5rem;
+			padding-top: var(--space-24);
+			padding-bottom: var(--space-24);
 		}
 
 		.actions {

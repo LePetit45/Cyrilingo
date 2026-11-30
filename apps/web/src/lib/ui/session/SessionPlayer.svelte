@@ -298,8 +298,8 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		gap: 1rem;
-		padding-top: 1rem;
+		gap: var(--space-16);
+		padding-top: var(--space-16);
 	}
 
 	.shaking {
@@ -308,15 +308,14 @@
 
 	.prompt {
 		margin: 0;
-		outline: none;
-		font-size: 1.375rem;
+		font-size: var(--font-size-22);
 	}
 
 	.shown {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 1rem;
+		gap: var(--space-16);
 		min-height: 8rem;
 		margin: 0;
 		font-weight: 900;
@@ -325,7 +324,7 @@
 	}
 
 	.letter {
-		font-size: 6rem;
+		font-size: var(--font-size-96);
 	}
 
 	/* Short phone screens: more room for the feedback panel. */
@@ -335,17 +334,17 @@
 		}
 
 		.letter {
-			font-size: 4.75rem;
+			font-size: var(--font-size-76);
 		}
 	}
 
 	.sound {
-		font-size: 3.25rem;
+		font-size: var(--font-size-52);
 		color: var(--color-primary-dark);
 	}
 
 	.word {
-		font-size: clamp(2.5rem, 13vw, 4rem);
+		font-size: clamp(var(--font-size-40), 13vw, var(--font-size-64));
 		overflow-wrap: anywhere;
 	}
 
@@ -356,7 +355,7 @@
 	@media (min-width: 900px) {
 		/* No in-app keyboard here: the text field stays next to the word. */
 		.input {
-			margin-top: 1rem;
+			margin-top: var(--space-16);
 		}
 	}
 

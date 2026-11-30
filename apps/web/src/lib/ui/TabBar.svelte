@@ -127,7 +127,7 @@
 		max-width: var(--column-width);
 		height: var(--tab-bar-height);
 		margin: 0 auto;
-		padding: 0 0.5rem;
+		padding: 0 var(--space-8);
 		list-style: none;
 	}
 
@@ -139,7 +139,7 @@
 		display: grid;
 		place-items: center;
 		height: calc(100% - 0.75rem);
-		margin: 0.375rem 0.375rem;
+		margin: var(--space-6) var(--space-6);
 		text-decoration: none;
 		color: var(--color-text-muted);
 		border: 2px solid transparent;
@@ -172,16 +172,16 @@
 		nav {
 			inset: 0 auto 0 0;
 			width: var(--sidebar-width);
-			padding: 1.5rem 1rem;
+			padding: var(--space-24) var(--space-16);
 			border-top: none;
 			border-right: 2px solid var(--color-border);
 		}
 
 		.logo {
 			display: block;
-			margin: 0 0 1.5rem;
-			padding: 0 1rem;
-			font-size: 2rem;
+			margin: 0 0 var(--space-24);
+			padding: 0 var(--space-16);
+			font-size: var(--font-size-32);
 			font-weight: 900;
 			letter-spacing: -0.02em;
 			color: var(--color-primary);
@@ -189,18 +189,18 @@
 
 		ul {
 			flex-direction: column;
-			gap: 0.5rem;
+			gap: var(--space-8);
 			height: auto;
 			padding: 0;
 		}
 
 		a {
 			display: flex;
-			gap: 1.25rem;
+			gap: var(--space-20);
 			height: auto;
 			margin: 0;
-			padding: 0.625rem 1rem;
-			font-size: 0.9375rem;
+			padding: var(--space-10) var(--space-16);
+			font-size: var(--font-size-15);
 			font-weight: 800;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;

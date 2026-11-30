@@ -146,9 +146,9 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1rem;
+		gap: var(--space-16);
 		margin: auto 0;
-		padding: 1.5rem 0;
+		padding: var(--space-24) 0;
 		text-align: center;
 	}
 
@@ -177,8 +177,8 @@
 		place-items: center;
 		width: 7rem;
 		height: 7rem;
-		margin-bottom: 0.5rem;
-		color: #fff;
+		margin-bottom: var(--space-8);
+		color: var(--color-text-inverse);
 		background: var(--color-gold);
 		border-radius: 50%;
 		box-shadow: 0 7px 0 var(--color-gold-dark);
@@ -192,8 +192,7 @@
 
 	h1 {
 		margin: 0;
-		outline: none;
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	h1.passed {
@@ -206,10 +205,10 @@
 
 	.stats {
 		display: flex;
-		gap: 0.875rem;
+		gap: var(--space-14);
 		width: 100%;
 		max-width: 22rem;
-		margin-top: 0.5rem;
+		margin-top: var(--space-8);
 	}
 
 	.rules {
@@ -218,8 +217,8 @@
 	}
 
 	.missed h2 {
-		margin: 0 0 0.5rem;
-		font-size: 1rem;
+		margin: 0 0 var(--space-8);
+		font-size: var(--font-size-16);
 		color: var(--color-text-muted);
 	}
 
@@ -227,7 +226,7 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		padding-top: 1rem;
+		padding-top: var(--space-16);
 	}
 
 	@keyframes pop {

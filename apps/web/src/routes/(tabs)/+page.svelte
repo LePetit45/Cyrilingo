@@ -191,7 +191,7 @@
 <style>
 	.home {
 		display: flex;
-		gap: 3rem;
+		gap: var(--space-48);
 		align-items: flex-start;
 	}
 
@@ -209,22 +209,22 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		margin: -1.5rem -1rem 1rem;
-		padding: 0.75rem 1rem;
+		margin: calc(-1 * var(--space-24)) calc(-1 * var(--space-16)) var(--space-16);
+		padding: var(--space-12) var(--space-16);
 		background: var(--color-bg);
 	}
 
 	h1 {
 		margin: 0;
-		font-size: 1.75rem;
+		font-size: var(--font-size-28);
 		letter-spacing: -0.02em;
 		color: var(--color-primary);
 	}
 
 	.count {
 		margin: 0;
-		padding: 0.25rem 0.75rem;
-		font-size: 1.0625rem;
+		padding: var(--space-4) var(--space-12);
+		font-size: var(--font-size-17);
 		font-weight: 900;
 		color: var(--color-accent-dark);
 		border: 2px solid var(--color-border);
@@ -232,14 +232,14 @@
 	}
 
 	.count :global(.count-icon) {
-		margin-right: 0.375rem;
-		font-size: 1.25rem;
+		margin-right: var(--space-6);
+		font-size: var(--font-size-20);
 	}
 
 	/* Turns next to the count while the account's progress loads. */
 	.sync {
 		display: flex;
-		margin: 0 0.75rem 0 auto;
+		margin: 0 var(--space-12) 0 auto;
 		color: var(--color-text-muted);
 	}
 
@@ -255,10 +255,10 @@
 
 	.sync-error {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 		justify-items: center;
-		margin: 0 0 1.5rem;
-		padding: 1rem 1.25rem;
+		margin: 0 0 var(--space-24);
+		padding: var(--space-16) var(--space-20);
 		text-align: center;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -271,11 +271,11 @@
 	}
 
 	.all-done {
-		margin: 0 0 1.5rem;
-		padding: 1rem 1.25rem;
+		margin: 0 0 var(--space-24);
+		padding: var(--space-16) var(--space-20);
 		font-weight: 800;
 		text-align: center;
-		color: var(--color-gold-dark);
+		color: var(--color-gold-ink);
 		background: var(--color-gold-light);
 		border-radius: var(--radius-md);
 	}
@@ -283,7 +283,7 @@
 	/* Sections */
 
 	.section {
-		margin-bottom: 2.5rem;
+		margin-bottom: var(--space-40);
 	}
 
 	.allies {
@@ -307,8 +307,8 @@
 	}
 
 	.banner {
-		padding: 1rem 1.25rem;
-		color: #fff;
+		padding: var(--space-16) var(--space-20);
+		color: var(--color-text-inverse);
 		background: var(--section);
 		border-radius: var(--radius-md);
 		box-shadow: 0 var(--press-depth) 0 var(--section-dark);
@@ -316,20 +316,20 @@
 
 	.eyebrow {
 		margin: 0;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		font-weight: 900;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
 	.banner h3 {
-		margin: 0.125rem 0 0;
-		font-size: 1.5rem;
+		margin: var(--space-2) 0 0;
+		font-size: var(--font-size-24);
 	}
 
 	.intro {
-		margin: 0.875rem 0.25rem 0;
-		font-size: 1rem;
+		margin: var(--space-14) var(--space-4) 0;
+		font-size: var(--font-size-16);
 		line-height: 1.4;
 		color: var(--color-text-muted);
 	}
@@ -338,8 +338,8 @@
 
 	.trail {
 		display: grid;
-		gap: 1.75rem;
-		margin: 2.25rem 0 0;
+		gap: var(--space-28);
+		margin: var(--space-36) 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -352,7 +352,7 @@
 
 	/* Room for the bubble above the suggested lesson. */
 	.has-tip {
-		margin-top: 3rem;
+		margin-top: var(--space-48);
 	}
 
 	.node {
@@ -386,15 +386,15 @@
 		width: 4.75rem;
 		height: 4.25rem;
 		overflow: hidden;
-		font-size: 2.125rem;
+		font-size: var(--font-size-34);
 		font-weight: 900;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--section);
 		border-radius: 50%;
 		/* A light rim on top and a darker one at the bottom give the disc some volume. */
 		box-shadow:
-			inset 0 0.25rem 0 rgb(255 255 255 / 0.22),
-			inset 0 -0.3125rem 0 rgb(0 0 0 / 0.1),
+			inset 0 0.25rem 0 var(--color-highlight),
+			inset 0 -0.3125rem 0 var(--color-shade),
 			0 var(--edge-depth) 0 var(--edge);
 		transition:
 			transform 80ms ease-out,
@@ -405,11 +405,11 @@
 	.disc::before {
 		content: '';
 		position: absolute;
-		top: 0.625rem;
-		left: 0.875rem;
+		top: var(--space-10);
+		left: var(--space-14);
 		width: 1.375rem;
 		height: 0.625rem;
-		background: rgb(255 255 255 / 0.35);
+		background: var(--color-gloss);
 		border-radius: 50%;
 		transform: rotate(-30deg);
 	}
@@ -423,8 +423,8 @@
 		.node:hover .disc {
 			transform: translateY(-3px);
 			box-shadow:
-				inset 0 0.25rem 0 rgb(255 255 255 / 0.22),
-				inset 0 -0.3125rem 0 rgb(0 0 0 / 0.1),
+				inset 0 0.25rem 0 var(--color-highlight),
+				inset 0 -0.3125rem 0 var(--color-shade),
 				0 calc(var(--edge-depth) + 3px) 0 var(--edge);
 			transition-duration: 150ms;
 		}
@@ -447,8 +447,8 @@
 	.node:active .disc {
 		transform: translateY(5px);
 		box-shadow:
-			inset 0 0.25rem 0 rgb(255 255 255 / 0.22),
-			inset 0 -0.3125rem 0 rgb(0 0 0 / 0.1),
+			inset 0 0.25rem 0 var(--color-highlight),
+			inset 0 -0.3125rem 0 var(--color-shade),
 			0 2px 0 var(--edge);
 	}
 
@@ -462,17 +462,17 @@
 	.suggested .ring::before {
 		content: '';
 		position: absolute;
-		inset: -0.75rem;
+		inset: calc(-1 * var(--space-12));
 		border: 0.4375rem solid color-mix(in srgb, var(--section) 30%, var(--color-bg));
 		border-radius: 50%;
 	}
 
 	.tip {
 		position: absolute;
-		bottom: calc(100% + 1.5rem);
+		bottom: calc(100% + var(--space-24));
 		left: 50%;
-		padding: 0.5rem 0.875rem;
-		font-size: 0.9375rem;
+		padding: var(--space-8) var(--space-14);
+		font-size: var(--font-size-15);
 		font-weight: 900;
 		letter-spacing: 0.06em;
 		line-height: 1.2;
@@ -489,7 +489,7 @@
 	.tip::after {
 		content: '';
 		position: absolute;
-		bottom: -0.5rem;
+		bottom: calc(-1 * var(--space-8));
 		left: 50%;
 		width: 0.75rem;
 		height: 0.75rem;
@@ -512,15 +512,15 @@
 		--section-dark: var(--color-gold-dark);
 		display: flex;
 		justify-content: center;
-		margin-top: 3rem;
+		margin-top: var(--space-48);
 	}
 
 	.exam.has-tip {
-		margin-top: 6rem;
+		margin-top: var(--space-96);
 	}
 
 	.exam-node {
-		gap: 1.25rem;
+		gap: var(--space-20);
 		max-width: 16rem;
 		border-radius: var(--radius-md);
 	}
@@ -534,12 +534,12 @@
 	}
 
 	.exam-node.passed .disc {
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--color-gold);
 	}
 
 	.exam-node .tip {
-		color: var(--color-gold-dark);
+		color: var(--color-gold-ink);
 	}
 
 	.exam-label {
@@ -549,12 +549,12 @@
 	}
 
 	.exam-name {
-		font-size: 1.125rem;
+		font-size: var(--font-size-18);
 		font-weight: 900;
 	}
 
 	.exam-state {
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		color: var(--color-text-muted);
 	}
 
@@ -565,19 +565,19 @@
 	}
 
 	.card {
-		padding: 1.25rem;
+		padding: var(--space-20);
 		border: 2px solid var(--color-border);
 		border-radius: var(--radius-md);
 	}
 
 	.card h2 {
-		margin: 0 0 0.75rem;
-		font-size: 1.25rem;
+		margin: 0 0 var(--space-12);
+		font-size: var(--font-size-20);
 	}
 
 	.card p {
-		margin: 0 0 1rem;
-		font-size: 1rem;
+		margin: 0 0 var(--space-16);
+		font-size: var(--font-size-16);
 		color: var(--color-text-muted);
 	}
 
@@ -588,7 +588,7 @@
 	}
 
 	.card-title a {
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 900;
 		letter-spacing: 0.06em;
 		text-decoration: none;
@@ -602,12 +602,12 @@
 	}
 
 	.rail-count-number {
-		font-size: 2rem;
+		font-size: var(--font-size-32);
 	}
 
 	.groups {
 		display: grid;
-		gap: 0.875rem;
+		gap: var(--space-14);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -619,10 +619,10 @@
 		grid-template-areas:
 			'icon name count'
 			'icon bar bar';
-		column-gap: 0.75rem;
-		row-gap: 0.25rem;
+		column-gap: var(--space-12);
+		row-gap: var(--space-4);
 		align-items: center;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 	}
 
 	.group-icon {
@@ -631,9 +631,9 @@
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		font-size: 1.25rem;
+		font-size: var(--font-size-20);
 		font-weight: 900;
-		color: #fff;
+		color: var(--color-text-inverse);
 		background: var(--section);
 		border-radius: var(--radius-sm);
 		box-shadow: 0 3px 0 var(--section-dark);
@@ -646,7 +646,7 @@
 
 	.group-count {
 		grid-area: count;
-		font-size: 0.875rem;
+		font-size: var(--font-size-14);
 		font-weight: 800;
 		color: var(--color-text-muted);
 	}
@@ -656,7 +656,7 @@
 		height: 0.75rem;
 		overflow: hidden;
 		background: var(--color-border);
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 	}
 
 	.group-bar span {
@@ -669,8 +669,8 @@
 	@media (min-width: 900px) {
 		.top-bar {
 			justify-content: flex-end;
-			margin: -1.5rem 0 1rem;
-			padding: 0.75rem 0;
+			margin: calc(-1 * var(--space-24)) 0 var(--space-16);
+			padding: var(--space-12) 0;
 		}
 
 		/* The sidebar shows the name. */
@@ -697,9 +697,9 @@
 
 		.rail {
 			position: sticky;
-			top: 1.5rem;
+			top: var(--space-24);
 			display: grid;
-			gap: 1.25rem;
+			gap: var(--space-20);
 			width: var(--rail-width);
 		}
 	}

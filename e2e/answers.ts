@@ -55,6 +55,32 @@ export async function skipReadAloud(page: Page) {
 }
 
 /**
+ * The right answer to the question on screen, read from it: the label of a choice, or the
+ * Latin letters of a reading. Waits for the previous feedback to be gone first.
+ */
+export async function rightAnswer(
+	page: Page
+): Promise<{ kind: 'choice'; label: string } | { kind: 'reading'; text: string }> {
+	await expect(page.locator('.feedback')).toHaveCount(0);
+	const prompt = (await page.locator('.prompt').innerText()).replace(/\s+/g, ' ');
+	if (prompt === 'Comment se lit cette lettre ?') {
+		const letter = letterShown(await page.locator('.shown').innerText());
+		return { kind: 'choice', label: fr.letters[letter].phonetic };
+	}
+	if (prompt === 'Quelle lettre fait ce son ?') {
+		const sound = (await page.locator('.shown').innerText()).replace(/[«»\s]/g, '');
+		return { kind: 'choice', label: glyphOf(letterWithSound(sound)) };
+	}
+	const reading = (await page.locator('.shown').innerText()).trim();
+	return {
+		kind: 'reading',
+		text: lettersIn(reading)
+			.map((letter) => LETTERS[letter].accepted[0])
+			.join('')
+	};
+}
+
+/**
  * Answers the current question correctly, then continues. Unless told otherwise, read-aloud
  * questions are skipped on the way, before and after, so one call answers one regular question
  * whether the learner is signed in or not.
@@ -64,24 +90,9 @@ export async function answerCorrectly(
 	{ readAloud = 'skip' }: { readAloud?: 'skip' | 'keep' } = {}
 ) {
 	if (readAloud === 'skip') await skipReadAloud(page);
-	// Wait for the previous feedback to be gone, so the screen shows the new question.
-	await expect(page.locator('.feedback')).toHaveCount(0);
-	const prompt = (await page.locator('.prompt').innerText()).replace(/\s+/g, ' ');
-	if (prompt === 'Comment se lit cette lettre ?') {
-		const letter = letterShown(await page.locator('.shown').innerText());
-		await chooseByLabel(page, fr.letters[letter].phonetic);
-	} else if (prompt === 'Quelle lettre fait ce son ?') {
-		const sound = (await page.locator('.shown').innerText()).replace(/[«»\s]/g, '');
-		await chooseByLabel(page, glyphOf(letterWithSound(sound)));
-	} else {
-		const reading = (await page.locator('.shown').innerText()).trim();
-		await typeAnswer(
-			page,
-			lettersIn(reading)
-				.map((letter) => LETTERS[letter].accepted[0])
-				.join('')
-		);
-	}
+	const answer = await rightAnswer(page);
+	if (answer.kind === 'choice') await chooseByLabel(page, answer.label);
+	else await typeAnswer(page, answer.text);
 	const feedback = page.locator('.feedback');
 	await expect(feedback).not.toContainText('Pas tout à fait');
 	await feedback.getByRole('button', { name: 'Continuer' }).click();

@@ -95,17 +95,17 @@
 
 <style>
 	h1 {
-		margin: 0 0 1rem;
-		font-size: 2rem;
+		margin: 0 0 var(--space-16);
+		font-size: var(--font-size-32);
 	}
 
 	.intro {
-		margin: 0 0 1.5rem;
+		margin: 0 0 var(--space-24);
 		color: var(--color-text-muted);
 	}
 
 	section {
-		margin-bottom: 1.5rem;
+		margin-bottom: var(--space-24);
 	}
 
 	.group {
@@ -126,9 +126,9 @@
 	.row {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: var(--space-16);
 		min-height: 4rem;
-		padding: 0.75rem 1.25rem;
+		padding: var(--space-12) var(--space-20);
 		font-weight: 800;
 		text-decoration: none;
 		color: var(--color-text);
@@ -146,7 +146,7 @@
 
 	.count {
 		flex: none;
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		font-weight: 700;
 		color: var(--color-text-muted);
 	}
@@ -178,7 +178,7 @@
 
 	.empty {
 		margin: 0;
-		padding: 1.5rem 1.25rem;
+		padding: var(--space-24) var(--space-20);
 		font-weight: 700;
 		text-align: center;
 		background: var(--color-surface-muted);
@@ -187,12 +187,12 @@
 
 	.problem {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--space-12);
 	}
 
 	.error {
 		margin: 0;
-		padding: 0.75rem 1rem;
+		padding: var(--space-12) var(--space-16);
 		font-weight: 700;
 		color: var(--color-error-dark);
 		background: var(--color-error-light);
@@ -201,7 +201,7 @@
 
 	.status {
 		min-height: 1.5em;
-		margin: 0.75rem 0 0;
+		margin: var(--space-12) 0 0;
 		text-align: center;
 		font-weight: 700;
 		color: var(--color-success-dark);

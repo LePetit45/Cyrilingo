@@ -34,20 +34,20 @@
 	}
 
 	.label {
-		padding: 0.25rem 0.5rem;
-		font-size: 0.75rem;
+		padding: var(--space-4) var(--space-8);
+		font-size: var(--font-size-12);
 		font-weight: 900;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: #fff;
+		color: var(--color-text-inverse);
 	}
 
 	.value {
-		padding: 0.625rem 0;
-		font-size: 1.5rem;
+		padding: var(--space-10) 0;
+		font-size: var(--font-size-24);
 		font-weight: 900;
 		color: var(--tone);
 		background: var(--color-surface);
-		border-radius: calc(var(--radius-md) - 2px);
+		border-radius: var(--radius-md-inner);
 	}
 </style>

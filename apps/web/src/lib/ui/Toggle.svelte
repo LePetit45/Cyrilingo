@@ -30,8 +30,8 @@
 	.toggle {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 0.875rem 1.25rem;
+		gap: var(--space-16);
+		padding: var(--space-14) var(--space-20);
 		cursor: pointer;
 	}
 
@@ -45,7 +45,7 @@
 	}
 
 	.hint {
-		font-size: 0.9375rem;
+		font-size: var(--font-size-15);
 		color: var(--color-text-muted);
 	}
 
@@ -59,7 +59,7 @@
 		appearance: none;
 		background: var(--color-border);
 		border: 2px solid var(--color-border-dark);
-		border-radius: 1rem;
+		border-radius: var(--radius-md);
 		cursor: pointer;
 		transition:
 			background 150ms,
@@ -69,11 +69,11 @@
 	input::after {
 		content: '';
 		position: absolute;
-		top: 0.0625rem;
-		left: 0.0625rem;
+		top: var(--space-1);
+		left: var(--space-1);
 		width: 1.5rem;
 		height: 1.5rem;
-		background: #fff;
+		background: var(--color-surface);
 		border-radius: 50%;
 		box-shadow: 0 2px 0 var(--color-border-dark);
 		transition: transform 150ms;
