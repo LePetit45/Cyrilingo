@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { m } from '#lib/i18n/index.js';
+	import { getMessages, LOCALES, m } from '#lib/i18n/index.js';
 	import Button from '#lib/ui/Button.svelte';
 	import { hasVoice } from '#lib/ui/audio/voice.js';
 	import ConfirmDialog from '#lib/ui/ConfirmDialog.svelte';
@@ -12,25 +12,26 @@
 	import { progressSync } from '#lib/ui/state/progress-sync.svelte.js';
 	import Toggle from '#lib/ui/Toggle.svelte';
 
-	// Settings (SPEC.md › Screens): the account (or an invitation to sign in), sound switches,
-	// progress reset (with a confirmation) and the about page, as grouped lists of rows.
+	// Settings (SPEC.md › Screens): the account (or an invitation to sign in), the interface
+	// language, sound switches, progress reset (with a confirmation) and the about page, as grouped
+	// lists of rows.
 	let confirmingReset = $state(false);
 	// Signed in, the reset goes to the account first, so it can fail (AC-25).
 	const reset = new AsyncState();
 
 	let confirmingDelete = $state(false);
 	const accountAction = new AsyncState();
-	/** The sentence shown once an account action succeeded. */
-	let accountDone = $state('');
+	/** The sentence shown once an account action succeeded, in the current language. */
+	let accountDone = $state<() => string>(() => '');
 
 	async function signOut() {
 		const result = await accountAction.run(() => account.signOut());
-		if (result?.ok) accountDone = m.account.signedOut;
+		if (result?.ok) accountDone = () => m.account.signedOut;
 	}
 
 	async function deleteAccount() {
 		const result = await accountAction.run(() => account.deleteAccount());
-		if (result?.ok) accountDone = m.account.deleted;
+		if (result?.ok) accountDone = () => m.account.deleted;
 	}
 
 	/** « Mot de passe · Google »: how the account can sign in, once the API described it. */
@@ -125,7 +126,7 @@
 		</div>
 	{/if}
 	<p class="error" role="alert">{accountAction.error ? m.errors[accountAction.error] : ''}</p>
-	<p class="status" role="status">{accountAction.status === 'success' ? accountDone : ''}</p>
+	<p class="status" role="status">{accountAction.status === 'success' ? accountDone() : ''}</p>
 </section>
 
 {#if account.signedIn}
@@ -184,6 +185,25 @@
 		<p class="status" role="status">{agentKeyCopied ? m.agent.copied : ''}</p>
 	</section>
 {/if}
+
+<!-- The interface language (AC-65): each one named in itself, applied at once. -->
+<section aria-labelledby="language-section">
+	<h2 id="language-section">{m.settings.languageSection}</h2>
+	<div class="group" role="radiogroup" aria-labelledby="language-section">
+		{#each LOCALES as locale (locale)}
+			<label class="row choice" lang={locale}>
+				{getMessages(locale).settings.languageName}
+				<input
+					type="radio"
+					name="language"
+					value={locale}
+					checked={app.locale === locale}
+					onchange={() => app.updateSettings({ language: locale })}
+				/>
+			</label>
+		{/each}
+	</div>
+</section>
 
 <section aria-labelledby="sound-section">
 	<h2 id="sound-section">{m.settings.soundSection}</h2>
@@ -466,6 +486,37 @@
 	.key-button:disabled {
 		color: var(--color-text-faint);
 		cursor: not-allowed;
+	}
+
+	/* A language to pick: its name, then a round mark, filled when it is the current one. */
+	.choice input {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin: 0;
+		appearance: none;
+		background: var(--color-surface);
+		border: 2px solid var(--color-border-dark);
+		border-radius: 50%;
+		cursor: pointer;
+	}
+
+	.choice input:checked {
+		border-color: var(--color-accent);
+	}
+
+	.choice input:checked::after {
+		content: '';
+		width: 0.875rem;
+		height: 0.875rem;
+		background: var(--color-accent);
+		border-radius: 50%;
+	}
+
+	.choice:has(input:checked) {
+		color: var(--color-accent-dark);
 	}
 
 	.invite {

@@ -4,7 +4,7 @@ import { isWord, type Reading } from '@cyrilingo/core/content/corpus.js';
 import { LETTERS } from '@cyrilingo/core/content/letters.js';
 import type { SoundChoice } from '@cyrilingo/core/engine/questions.js';
 import { officialTransliteration, transliterate } from '@cyrilingo/core/reading.js';
-import { content } from '@cyrilingo/core/content/i18n/index.js';
+import { content } from '#lib/i18n/index.js';
 
 /**
  * A letter as shown in exercises: both cases (Дд, spec §5.3), or the combination it is taught
@@ -14,7 +14,10 @@ export function letterGlyph(letter: BulgarianLetter): string {
 	return LETTERS[letter].taughtAs ?? `${letter}${toLowercase(letter)}`;
 }
 
-/** The reference sound of a letter for the learner: the phonetic transliteration (spec §3.4). */
+/**
+ * The reference sound of a letter for the learner: the phonetic transliteration of the interface
+ * language (spec §3.4).
+ */
 export function phoneticOf(letter: BulgarianLetter): string {
 	return content.letters[letter].phonetic;
 }
@@ -36,7 +39,7 @@ export function phoneticReading(reading: string): string {
 
 export { officialTransliteration };
 
-/** French translation of a corpus word; syllables have none. */
+/** Translation of a corpus word in the interface language; syllables have none. */
 export function translationOf(reading: Reading): string | undefined {
 	return isWord(reading) ? content.words[reading] : undefined;
 }

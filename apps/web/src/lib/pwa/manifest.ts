@@ -4,13 +4,16 @@ import appleTouchIcon from '#lib/assets/icons/apple-touch-icon.png';
 import icon192 from '#lib/assets/icons/icon-192.png';
 import icon512 from '#lib/assets/icons/icon-512.png';
 import iconMaskable512 from '#lib/assets/icons/icon-maskable-512.png';
-import { m } from '#lib/i18n/index.js';
+import { DEFAULT_LOCALE, getMessages } from '#lib/i18n/index.js';
 
 // Must match --color-primary and --color-bg in src/app.css (checked by a unit test).
 export const THEME_COLOR = '#39870c';
 export const BACKGROUND_COLOR = '#ffffff';
 
 export { appleTouchIcon };
+
+// One static file for every visitor, built before any language is chosen: in the default one.
+const m = getMessages(DEFAULT_LOCALE);
 
 export const webManifest = {
 	// Relative URLs resolve against the manifest's own URL, so they follow the base path.
@@ -20,7 +23,7 @@ export const webManifest = {
 	name: m.app.name,
 	short_name: m.app.name,
 	description: m.app.tagline,
-	lang: 'fr',
+	lang: DEFAULT_LOCALE,
 	dir: 'ltr',
 	display: 'standalone',
 	theme_color: THEME_COLOR,

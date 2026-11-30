@@ -5,8 +5,7 @@
 	import { LESSONS } from '@cyrilingo/core/content/course.js';
 	import { SECTION_IDS } from '@cyrilingo/core/content/types.js';
 	import { isLetterLearned, lessonState, suggestedLesson } from '@cyrilingo/core/progress.js';
-	import { content } from '@cyrilingo/core/content/i18n/index.js';
-	import { m } from '#lib/i18n/index.js';
+	import { content, m } from '#lib/i18n/index.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Cyrillic from '#lib/ui/Cyrillic.svelte';
 	import Icon from '#lib/ui/Icon.svelte';

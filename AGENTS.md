@@ -43,8 +43,8 @@ Before saying a change is done: `npm run lint && npm run check && npm run covera
 
 ## Conventions
 
-- **Language**: everything committed or posted to GitHub is in English (code, comments, docs, commits, branches, PRs, issues, release notes). Exception: learner-facing French text, only inside the per-language files (`apps/web/src/lib/i18n/locales/`, `packages/core/src/content/i18n/`). English is planned (SPEC.md §10.9): never put learner-facing text in components, the API, the database or MCP output. Conversation with the project owner can be in French.
-- **No hard-coded UI text**: strings come from the locale catalog (`fr.ts` is the reference). Error messages shown to users are sentences from that file, never a response body.
+- **Language**: everything committed or posted to GitHub is in English (code, comments, docs, commits, branches, PRs, issues, release notes). Exception: learner-facing French and English text, only inside the per-language files (`apps/web/src/lib/i18n/locales/`, `packages/core/src/content/i18n/`): never put learner-facing text in components, the API, the database or MCP output (SPEC.md › UI › Languages). Conversation with the project owner can be in French.
+- **No hard-coded UI text**: strings come from the locale catalogs (`fr.ts` is the reference, `en.ts` implements its type), read through `m` and `content` from `#lib/i18n/index.js` so they follow the language setting. Error messages shown to users are sentences from those files, never a response body.
 - **Design tokens**: colour, spacing, font size, font family and radius only through the `var(--…)` tokens of `apps/web/src/app.css`. Add a token rather than typing a value.
 - **Every screen** handles loading, empty, error and success; keyboard works with a visible focus; text contrast ≥ 4.5:1.
 - **Acceptance criteria**: a new behavior gets an `[AC-n]` line in SPEC.md §12 and a test whose title contains `AC-n`. Never reuse or renumber an id.

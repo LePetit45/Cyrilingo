@@ -1,34 +1,33 @@
-<script lang="ts" module>
-	/** Rows of a keyboard layout. A Cyrillic layout can be added for dictation later (spec §5.4). */
-	export const AZERTY: readonly string[] = ['azertyuiop', 'qsdfghjklm', 'wxcvbn'];
-</script>
-
 <script lang="ts">
 	import { m } from '#lib/i18n/index.js';
 	import Icon from '../Icon.svelte';
 
 	// In-app keyboard for touch devices (spec §5.4): no autocorrect, no layout jump. Answers are
-	// checked with the session's « Vérifier » button.
+	// checked with the session's « Vérifier » button. Its rows follow the interface language
+	// (AZERTY in French, QWERTY in English); a Cyrillic layout can be passed for dictation later.
 	let {
-		layout = AZERTY,
+		layout,
 		disabled = false,
 		onkey,
 		onbackspace
 	}: {
+		/** Rows of keys; the interface language's layout when left out. */
 		layout?: readonly string[];
 		disabled?: boolean;
 		onkey: (key: string) => void;
 		onbackspace: () => void;
 	} = $props();
+
+	const rows = $derived(layout ?? m.keyboard.layout);
 </script>
 
 <div class="keyboard" role="group" aria-label={m.keyboard.label}>
-	{#each layout as row, rowIndex (row)}
+	{#each rows as row, rowIndex (row)}
 		<div class="row">
 			{#each row as key (key)}
 				<button type="button" class="key" {disabled} onclick={() => onkey(key)}>{key}</button>
 			{/each}
-			{#if rowIndex === layout.length - 1}
+			{#if rowIndex === rows.length - 1}
 				<button
 					type="button"
 					class="key wide"

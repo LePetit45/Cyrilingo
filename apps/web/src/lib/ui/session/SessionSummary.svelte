@@ -73,7 +73,7 @@
 		{/if}
 
 		<div class="stats">
-			<StatBlock label={m.summary.firstTry} value="{percent} %" />
+			<StatBlock label={m.summary.firstTry} value={m.summary.percent(percent)} />
 			{#if newLetters}
 				<StatBlock
 					label={m.summary.lettersRead}

@@ -3,8 +3,7 @@
 	import { toLowercase, type BulgarianLetter } from '@cyrilingo/core/alphabet.js';
 	import { CARD_EXAMPLES } from '@cyrilingo/core/content/corpus.js';
 	import { LETTERS } from '@cyrilingo/core/content/letters.js';
-	import { content } from '@cyrilingo/core/content/i18n/index.js';
-	import { m } from '#lib/i18n/index.js';
+	import { content, m } from '#lib/i18n/index.js';
 	import AudioButton from './AudioButton.svelte';
 	import Cyrillic from './Cyrillic.svelte';
 	import { officialOf, phoneticOf, phoneticReading, translationOf } from './letters.js';
@@ -43,9 +42,9 @@
 	<section class="sound" aria-label={m.card.sound}>
 		<div class="reading">
 			<span class="label">{m.card.readAs}</span>
-			<span class="phonetic">« {phoneticOf(letter)} »</span>
+			<span class="phonetic">{m.common.quote(phoneticOf(letter))}</span>
 			{#if official !== phoneticOf(letter)}
-				<span class="official">{m.card.official} : {official}</span>
+				<span class="official">{m.card.official(official)}</span>
 			{/if}
 			<AudioButton name={letter} autoplay />
 		</div>

@@ -1,4 +1,5 @@
-// French UI strings (MVP locale). Learner-facing text is allowed in French here only (see CLAUDE.md).
+// French UI strings: the reference catalog, whose type every other language implements (SPEC.md ›
+// UI › Languages). Learner-facing text is allowed in French here only (see AGENTS.md).
 // French typography: no-break spaces before : ! ? and inside « ».
 import type { ApiErrorCode, GoogleErrorCode } from '#lib/api/client.js';
 
@@ -21,7 +22,9 @@ export const fr = {
 		continue: 'Continuer',
 		listen: 'Écouter',
 		listenSlowly: 'Écouter lentement',
-		loading: 'Chargement…'
+		loading: 'Chargement…',
+		/** A sound or a spelling quoted in a sentence or on its own. */
+		quote: (text: string) => `« ${text} »`
 	},
 	/** The page shown for an unknown address or an unexpected failure (SPEC.md › Four states). */
 	errorPage: {
@@ -70,7 +73,7 @@ export const fr = {
 	card: {
 		letter: 'Lettre',
 		readAs: 'Se lit',
-		official: 'officiel',
+		official: (spelling: string) => `officiel : ${spelling}`,
 		sound: 'Le son',
 		examples: 'Exemples',
 		note: 'Bon à savoir',
@@ -127,6 +130,8 @@ export const fr = {
 	},
 	keyboard: {
 		label: 'Clavier',
+		/** Rows of the in-app keyboard on touch devices (SPEC.md › Exercises and answer checking). */
+		layout: ['azertyuiop', 'qsdfghjklm', 'wxcvbn'],
 		backspace: 'Effacer'
 	},
 	session: {
@@ -141,6 +146,7 @@ export const fr = {
 		lessonTitle: 'Leçon terminée !',
 		reviewTitle: 'Révision terminée !',
 		firstTry: 'Du premier coup',
+		percent: (value: number) => `${value} %`,
 		lettersRead: 'Lettres lues',
 		newLetters: (count: number) => `Tu sais lire ${count} nouvelles lettres de plus.`,
 		learned: 'Lettres apprises',
@@ -247,6 +253,10 @@ export const fr = {
 	},
 	settings: {
 		title: 'Réglages',
+		languageSection: 'Langue',
+		/** This language's name, in itself, as the language switch shows it. */
+		languageName: 'Français',
+		languageLabel: 'Langue de l’interface',
 		soundSection: 'Sons',
 		progressSection: 'Progression',
 		appSection: 'Application',

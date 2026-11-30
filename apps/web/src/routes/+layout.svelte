@@ -8,6 +8,7 @@
 	import { m } from '#lib/i18n/index.js';
 	import { appleTouchIcon, THEME_COLOR } from '#lib/pwa/manifest.js';
 	import { account } from '#lib/ui/state/account.svelte.js';
+	import { app } from '#lib/ui/state/app.svelte.js';
 	import { progressSync } from '#lib/ui/state/progress-sync.svelte.js';
 	import type { LayoutProps } from './$types';
 
@@ -18,6 +19,11 @@
 	onMount(() => {
 		void account.refresh();
 		void progressSync.sync();
+	});
+
+	// The page's language follows the interface language; Bulgarian text keeps its own lang="bg".
+	$effect(() => {
+		document.documentElement.lang = app.locale;
 	});
 </script>
 

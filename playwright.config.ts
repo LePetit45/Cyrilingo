@@ -12,6 +12,9 @@ export default defineConfig({
 	reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
 	use: {
 		baseURL: 'http://localhost:4173',
+		// The interface follows the browser's language (AC-66): the tests read French unless they
+		// ask for another locale.
+		locale: 'fr-FR',
 		trace: 'on-first-retry'
 	},
 	// Tests run against the production build, with the API on its own fresh database

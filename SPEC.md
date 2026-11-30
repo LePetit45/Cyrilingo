@@ -14,7 +14,7 @@ Own project: Cyrilingo, a web app that teaches French speakers to read the Bulga
 - A signed-in learner builds personal word lists and reviews them.
 - In lessons, a signed-in learner also reads words aloud, checked by a speech recognition model.
 - An AI agent can use the app through an MCP server, on behalf of one learner and with exactly that learner's rights.
-- The interface is in French, and adding English later needs no rewrite (see UI › Languages).
+- The interface is in French or English, as the learner chooses, and adding another language needs no rewrite (see UI › Languages).
 
 ## Non-goals
 
@@ -32,7 +32,7 @@ Own project: Cyrilingo, a web app that teaches French speakers to read the Bulga
 - Passwords are never stored as readable text, only as an argon2id hash.
 - Free tiers only for third-party services (Google OAuth, Azure Speech F0).
 - Online app (D37): every file is loaded when a page needs it (recordings when first played) and kept by the browser's HTTP cache; there is no offline mode. A lesson already open goes on if the network drops, and a signed-in learner's progress waits on the device until the next sync.
-- French UI first, English later: learner-facing text lives only in the per-language locale and content files (see UI › Languages). Everything else in the repository is in English.
+- French and English UI: learner-facing text lives only in the per-language locale and content files (see UI › Languages). Everything else in the repository is in English.
 - Generic repository: nothing about a particular server, domain or proxy is committed; every deployment detail is an environment variable.
 - Browsers: last 2 versions of Chrome, Firefox, Edge and Safari; Safari iOS 16+.
 - Performance: Lighthouse mobile performance ≥ 90; front bundle < 300 KB excluding audio.
@@ -55,7 +55,7 @@ Bulgarian specifics: Щ = "sht"; Ъ is a real vowel (schwa); Ь only appears in 
 
 ### Transliteration
 
-Both are shown. The **phonetic** one depends on the interface language; in French it is the learning reference (Ж = j, Ш = ch, Ч = tch, Ц = ts, Щ = cht, Ъ = eu, Ю = iou, Я = ia). The **official** one (2009 system: zh, sh, ch, ts, sht, a, yu, ya), used on signs and passports, is shown next to it and accepted in typed answers. An English interface would use the official one as its phonetic reference, since it is already English-based.
+Both are shown. The **phonetic** one depends on the interface language; in French it is the learning reference (Ж = j, Ш = ch, Ч = tch, Ц = ts, Щ = cht, Ъ = eu, Ю = iou, Я = ia). The **official** one (2009 system: zh, sh, ch, ts, sht, a, yu, ya), used on signs and passports, is shown next to it when it differs and accepted in typed answers. In English, the official one is the phonetic reference, since it is already English-based, except Ъ, written « ă » (as in the scholarly transliteration) so that it is never mistaken for А among the choices of a question; accents are ignored in typed answers, so « a » stays right.
 
 ### Path
 
@@ -86,16 +86,18 @@ No time-based scheduling, no per-letter mastery level. Each lesson has up to 4 r
 
 ### Final exam: « L'Épreuve de Preslav »
 
+In English: « The Preslav Trial ».
+
 30 questions covering the 30 letters, mostly readings. Missed questions are not repeated; passing takes **90 %** or more. On success, a diploma with an animation; the first name typed on it is not saved.
 
 ### Exercises and answer checking
 
 - **Letter → sound MCQ** and **sound → letter MCQ** (4 choices, answered on tap or with keys 1–4). Distractors are known letters, sometimes deliberate look-alikes (В/B, Н/H, Р/P, С/C, У/Y, Х/X; Ш/Щ, И/Й, Ц/Щ, Ъ/Ь).
-- **Reading**: a word is shown, the learner types it in Latin letters and confirms with « Vérifier » or Enter. Case, spaces, hyphens and accents are ignored; each Cyrillic letter is checked against its list of accepted Latin variants (Ъ: a, eu, ă, u; Й: y, i; Х: h, kh; Ж: j, zh; Ц: ts, tz; Ю: iou, yu, ju; Я: ia, ya, ja; У: ou, u; Щ: cht, sht; Ш: ch, sh; Ч: tch, ch), and both systems can be mixed in one word. A final -ия may be typed « ia ». **No typo tolerance**; wrong letters are highlighted.
+- **Reading**: a word is shown, the learner types it in Latin letters and confirms with « Vérifier » or Enter. Case, spaces, hyphens and accents are ignored; each Cyrillic letter is checked against its list of accepted Latin variants, the union of the spellings of every interface language, so a learner who switches language keeps passing (Ъ: a, eu, ă, u; Й: y, i; Х: h, kh; Ж: j, zh; Ц: ts, tz; Ю: iou, yu, ju; Я: ia, ya, ja; У: ou, u; Щ: cht, sht; Ш: ch, sh; Ч: tch, ch), and both systems can be mixed in one word. A final -ия may be typed « ia ». **No typo tolerance**; wrong letters are highlighted.
 - **Read aloud** (signed-in learners only): see The model feature.
 - **« Je ne sais pas »** on every question counts as wrong and shows the answer.
 - **Feedback** in a colored panel at the bottom (green / red), with the answer, the letter or word, its translation and its recording. Audio autoplays on discovery cards, on sound → letter prompts and after each answer, never before an answer it would give away. Words also have a slowed-down « turtle » replay.
-- **Input**: on touch devices (`pointer: coarse`), an in-app keyboard whose layout follows the interface language (AZERTY in French; the native keyboard never opens); on desktop, a plain text field with autocorrect off.
+- **Input**: on touch devices (`pointer: coarse`), an in-app keyboard whose layout follows the interface language (AZERTY in French, QWERTY in English; the native keyboard never opens); on desktop, a plain text field with autocorrect off.
 
 ### Content
 
@@ -278,14 +280,14 @@ Stack: SvelteKit + Svelte 5 + TypeScript, built as a static, installable web app
 
 ### Screens
 
-| Screen                                | Content                                                                                                                                                                                                                                            |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Path** (home)                       | letters-read count, current section banner, the path, free review and exam entries; sign-in invitation for guests                                                                                                                                  |
-| **Lesson**, **Free review**, **Exam** | discovery cards, questions, bottom feedback panel, summary; diploma after a passed exam                                                                                                                                                            |
-| **Alphabet**                          | the 30 letters, learned or not; a letter opens its discovery card                                                                                                                                                                                  |
-| **Word lists**                        | the learner's lists; a list shows its words, lets the learner rename it, delete it, remove words, and start « Réviser ma liste » (reading questions on up to 12 of its words, nothing saved)                                                       |
-| **Sign in** / **Sign up**             | e-mail and password forms, « Continuer avec Google »                                                                                                                                                                                               |
-| **Settings**                          | sound, sound effects, account (e-mail, password, sign out, delete account), MCP key, reset progress, about, with a privacy note: the read-aloud recording is sent to Microsoft Azure to be transcribed, and kept neither by Cyrilingo nor by Azure |
+| Screen                                | Content                                                                                                                                                                                                                                                                |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Path** (home)                       | letters-read count, current section banner, the path, free review and exam entries; sign-in invitation for guests                                                                                                                                                      |
+| **Lesson**, **Free review**, **Exam** | discovery cards, questions, bottom feedback panel, summary; diploma after a passed exam                                                                                                                                                                                |
+| **Alphabet**                          | the 30 letters, learned or not; a letter opens its discovery card                                                                                                                                                                                                      |
+| **Word lists**                        | the learner's lists; a list shows its words, lets the learner rename it, delete it, remove words, and start « Réviser ma liste » (reading questions on up to 12 of its words, nothing saved)                                                                           |
+| **Sign in** / **Sign up**             | e-mail and password forms, « Continuer avec Google »                                                                                                                                                                                                                   |
+| **Settings**                          | account (e-mail, password, sign out, delete account), MCP key, interface language, sound, sound effects, reset progress, about, with a privacy note: the read-aloud recording is sent to Microsoft Azure to be transcribed, and kept neither by Cyrilingo nor by Azure |
 
 Words are added to a list from the feedback panel of a reading or read-aloud question (« Ajouter à une liste »), for signed-in learners: to one of their lists, or to a new list made there with a + button (named « Nouvelle liste », its name selected to be typed over; unticked right away, it is deleted). The lists holding the word are ticked there, and choosing one again removes the word, so a word added by mistake is taken back on the spot. Only words go into lists, not syllables; a word already in a list, a 21st list and a 201st word are refused with a sentence saying so. Navigation: bottom tab bar on mobile with **5 entries** (Parcours, Alphabet, Révision libre, Listes, Plus), left sidebar with the same entries on desktop; hidden during a lesson, review or exam. Guests opening Listes see a sign-in invitation.
 
@@ -331,13 +333,13 @@ The read-aloud question shows that it is **working** (microphone pulsing and « 
 
 ### Languages
 
-The interface ships in **French** only; **English is planned**, and nothing may stand in its way:
+The interface ships in **French** and **English** (British spelling):
 
-- UI strings live in `apps/web/src/lib/i18n/locales/<lang>.ts`, learner-facing content (translations, sound explanations, letter notes, phonetic transliterations) in `packages/core/src/content/i18n/<lang>.ts`. French is the reference catalog: its type is what another language must implement, so a missing string is a compile error.
-- No learner-facing text anywhere else: not in components, not in the API (it returns error codes), not in the database (words have no translation column), not in MCP tool output (it returns Cyrillic and official transliterations, which do not depend on the language).
-- What depends on the language is looked up by language: phonetic transliteration, keyboard layout, accepted spellings in typed answers (the union over languages is accepted, so a learner who switches language keeps passing).
-- The language is a device setting, like sound (default: the browser's language when supported, else French); the `<html lang>` follows it, Bulgarian text stays `lang="bg"`.
-- Adding English then means: the two English files, a QWERTY layout, a language switch in the settings, and English end-to-end checks. No schema change, no API change.
+- UI strings live in `apps/web/src/lib/i18n/locales/<lang>.ts`, learner-facing content (section intros, word translations, sound explanations, letter notes, phonetic transliterations) in `packages/core/src/content/i18n/<lang>.ts`. French is the reference catalog: its type is what another language implements, so a missing or extra string is a compile error, and a unit test compares the catalogs key by key (AC-68).
+- No learner-facing text anywhere else: not in components (quotation marks and number formats included: « » and no-break spaces in French, “ ” in English), not in the API (it returns error codes, which the front end maps to sentences), not in the database (words have no translation column), not in MCP tool output (it returns Cyrillic and official transliterations, which do not depend on the language).
+- What depends on the language is looked up by language: the phonetic transliteration (content file), the in-app keyboard layout (UI file: AZERTY in French, QWERTY in English) and the spellings of each letter (`spellings` in the letter table). Typed answers accept the union over languages, so a learner who switches language keeps passing. The official transliteration does not depend on the language.
+- The language is a **device setting**, like sound, kept with the other settings in `localStorage`, for guests and signed-in learners alike. Until the learner picks one, it follows the browser (the first of `navigator.languages` that is supported, whatever its region, else French). Settings › Langue lists each language under its own name (Français, English); a choice applies at once, without a reload, and survives reloads. The `<html lang>` follows it; Bulgarian text stays `lang="bg"`. The web manifest, one static file, stays in French.
+- Adding another language means: its two files, its keyboard layout, its spellings in the letter table, and end-to-end checks. No schema change, no API change.
 
 ## Architecture
 
@@ -540,6 +542,11 @@ Local development: a PostgreSQL server of one's own at `DATABASE_URL`, then `npm
 - [AC-62] Every screen that loads data shows a loading, an empty, an error and a success state, and the error is a sentence from the locale file.
 - [AC-63] Lesson 1 can be completed with the keyboard alone, and the focused element always has a visible focus ring.
 - [AC-64] axe-core reports no `color-contrast` violation (4.5:1) on any screen.
+- [AC-65] Choosing a language in the settings switches the interface and the learning content to it at once, without a reload, sets `<html lang>` (Bulgarian text keeps `lang="bg"`), and the choice survives a reload.
+- [AC-66] Until a language is chosen, the interface follows the browser's language when it is French or English, and is in French otherwise.
+- [AC-67] In English, the phonetic transliteration is the official one (Ъ written « ă ») and the in-app keyboard is QWERTY (AZERTY in French); typed answers accept the spellings of every language, so English and French spellings pass whatever the interface language.
+- [AC-68] Every key of the French catalogs (UI strings and learning content) has an English counterpart of the same kind, and no other: checked by the type checker and by a unit test.
+- [AC-69] A lesson can be played from start to finish in English: discovery cards, questions, feedback and summary are in English, without French text or quotation marks.
 
 ### Data and operations
 
@@ -567,15 +574,15 @@ Nothing has been built from this spec yet. Once slice 1 is built and checked: wh
 
 | #   | Question                                    | Decision                                                                                                                         |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | Displayed transliteration                   | **Both**, French phonetic as reference                                                                                           |
+| D1  | Displayed transliteration                   | **Both**, the interface language's phonetic one as reference (French phonetic in French, official in English)                    |
 | D2  | Bulgarian lowercase shapes                  | **From the start**, everywhere                                                                                                   |
 | D3  | Audio                                       | **Recordings** generated once with Azure TTS (voice Borislav), committed                                                         |
 | D4  | Front end                                   | **SvelteKit (static) + Svelte 5 + TS**, rendered in the browser only                                                             |
-| D5  | Interface language                          | **French first, English planned**: every learner-facing text in per-language files, nothing language-specific in API or database |
+| D5  | Interface language                          | **French and English**, a device setting (default: the browser's); learner-facing text in per-language files, never in API or DB |
 | D7  | Spaced repetition                           | **None time-based**, review driven by the path                                                                                   |
 | D8  | Unlocking                                   | **Free navigation**, suggested order only                                                                                        |
 | D9  | Lesson progress                             | **Bar frozen on error, missed question repeated, 100 % to finish**                                                               |
-| D11 | Answer input                                | **In-app keyboard** on touch devices, layout per language (AZERTY in French)                                                     |
+| D11 | Answer input                                | **In-app keyboard** on touch devices, layout per language (AZERTY in French, QWERTY in English)                                  |
 | D12 | Content format                              | **Typed TypeScript files + invariant tests**, seeded into the database                                                           |
 | D13 | Theme                                       | **Single light gamified theme**                                                                                                  |
 | D17 | Answer confirmation                         | **MCQ on tap**, readings with « Vérifier »                                                                                       |
@@ -603,7 +610,7 @@ Missing numbers are earlier decisions, folded into the text above or superseded.
 ## Backlog
 
 - Real signs mode (photos of signs to decode), dictation (hear a word, type it in Cyrillic).
-- **English interface** (prepared by UI › Languages).
+- More interface languages (see UI › Languages).
 - Dark mode, mascot and logo.
 - E-mail verification and password reset by e-mail.
 - Sharing the diploma as an image.
