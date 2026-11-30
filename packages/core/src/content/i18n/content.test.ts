@@ -5,10 +5,7 @@ import { WORDS, type Word } from '../corpus.js';
 import { LETTERS } from '../letters.js';
 import { cyrillicLettersIn, isSpelledBy, normalizeLatin } from '../testing.js';
 import { SECTION_IDS } from '../types.js';
-import type { Locale } from './index.js';
-import { getLearningContent } from './index.js';
-
-const LOCALES: Locale[] = ['fr'];
+import { getLearningContent, LOCALES } from './index.js';
 
 describe.each(LOCALES)('learning content (%s)', (locale) => {
 	const content = getLearningContent(locale);
@@ -28,12 +25,18 @@ describe.each(LOCALES)('learning content (%s)', (locale) => {
 		}
 	});
 
-	it('teaches a phonetic transliteration that typed answers accept', () => {
+	it("teaches a phonetic transliteration that is one of the language's own spellings", () => {
 		for (const letter of BULGARIAN_ALPHABET) {
 			const cyrillic = LETTERS[letter].taughtAs ?? toLowercase(letter);
 			const phonetic = normalizeLatin(content.letters[letter].phonetic);
-			expect(isSpelledBy(cyrillic, phonetic), `${letter} → ${phonetic}`).toBe(true);
+			const own = (other: typeof letter) => LETTERS[other].spellings[locale];
+			expect(isSpelledBy(cyrillic, phonetic, own), `${letter} → ${phonetic}`).toBe(true);
 		}
+	});
+
+	it('teaches a different phonetic transliteration for each letter, so choices never repeat', () => {
+		const phonetics = BULGARIAN_ALPHABET.map((letter) => content.letters[letter].phonetic);
+		expect(new Set(phonetics).size).toBe(phonetics.length);
 	});
 
 	it('only quotes letters known by the lesson introducing the letter', () => {
@@ -51,6 +54,24 @@ describe.each(LOCALES)('learning content (%s)', (locale) => {
 			const translation = content.words[word];
 			expect(translation.trim(), word).not.toBe('');
 			expect(cyrillicLettersIn(translation), word).toEqual([]);
+		}
+	});
+});
+
+describe('English learning content', () => {
+	const en = getLearningContent('en');
+	const fr = getLearningContent('fr');
+
+	it('[AC-68] has an English counterpart for every section, letter and word of the French content', () => {
+		expect(Object.keys(en.sections).sort()).toEqual(Object.keys(fr.sections).sort());
+		expect(Object.keys(en.letters).sort()).toEqual(Object.keys(fr.letters).sort());
+		expect(Object.keys(en.words).sort()).toEqual(Object.keys(fr.words).sort());
+	});
+
+	it('[AC-67] uses the official transliteration as its phonetic one, Ъ marked « ă »', () => {
+		for (const letter of BULGARIAN_ALPHABET) {
+			const expected = letter === 'Ъ' ? 'ă' : LETTERS[letter].official;
+			expect(en.letters[letter].phonetic, letter).toBe(expected);
 		}
 	});
 });

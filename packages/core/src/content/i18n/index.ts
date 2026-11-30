@@ -1,12 +1,11 @@
 import type { BulgarianLetter } from '../../alphabet.js';
+import type { Locale } from '../../locale.js';
 import type { Word } from '../corpus.js';
 import type { SectionId } from '../types.js';
+import { en } from './en.js';
 import { fr } from './fr.js';
 
-/** Languages of the learner-facing text. French is the reference (spec D5). */
-export type Locale = 'fr';
-
-export const DEFAULT_LOCALE: Locale = 'fr';
+export { DEFAULT_LOCALE, LOCALES, type Locale } from '../../locale.js';
 
 export interface SectionText {
 	title: string;
@@ -26,7 +25,10 @@ export interface LetterText {
 	note?: string;
 }
 
-/** Learning content of one locale (spec §10.2). */
+/**
+ * Learning content of one locale (spec §10.2). French is the reference; every locale implements
+ * this type, so a missing letter or word translation is a compile error.
+ */
 export interface LearningContent {
 	sections: Readonly<Record<SectionId, SectionText>>;
 	letters: Readonly<Record<BulgarianLetter, LetterText>>;
@@ -34,11 +36,8 @@ export interface LearningContent {
 	words: Readonly<Record<Word, string>>;
 }
 
-const catalogs: Record<Locale, LearningContent> = { fr };
+const catalogs: Record<Locale, LearningContent> = { fr, en };
 
 export function getLearningContent(locale: Locale): LearningContent {
 	return catalogs[locale];
 }
-
-/** Learning content for the current locale. The MVP is French-only (spec D5). */
-export const content = getLearningContent(DEFAULT_LOCALE);

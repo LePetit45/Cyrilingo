@@ -1,43 +1,67 @@
 import type { BulgarianLetter } from '../alphabet.js';
+import { LOCALES, type Locale } from '../locale.js';
 import type { LetterData } from './types.js';
 
+/** A letter's data, its accepted spellings being the union of every language's (French first). */
+function letter(
+	official: string,
+	spellings: Readonly<Record<Locale, readonly string[]>>,
+	rest: Pick<LetterData, 'taughtAs' | 'distinctBulgarianLowercase'>
+): LetterData {
+	const accepted = [...new Set(LOCALES.flatMap((locale) => spellings[locale]))];
+	return { official, spellings, accepted, ...rest };
+}
+
 /**
- * Locale-independent data for the 30 letters (spec §3.4, §5.3). This is the reviewed table of
- * accepted Latin variants: each Cyrillic letter is checked on its own against its list, so both
- * transliterations can be mixed within one word.
+ * Data for the 30 letters (spec §3.4, §5.3). This is the reviewed table of accepted Latin
+ * variants, by language: French learners write Ж « j » or, as on signs, « zh »; English ones
+ * « zh ». Each Cyrillic letter is checked on its own against the union of the lists, so
+ * transliterations can be mixed within one word, whatever the interface language.
  *
  * `distinctBulgarianLowercase` matches the letters Sofia Sans draws differently under its Russian
  * `locl` substitutions: Bulgarian shapes are the font's defaults.
  */
 export const LETTERS: Readonly<Record<BulgarianLetter, LetterData>> = {
-	А: { official: 'a', accepted: ['a'], distinctBulgarianLowercase: false },
-	Б: { official: 'b', accepted: ['b'], distinctBulgarianLowercase: false },
-	В: { official: 'v', accepted: ['v'], distinctBulgarianLowercase: true },
-	Г: { official: 'g', accepted: ['g'], distinctBulgarianLowercase: true },
-	Д: { official: 'd', accepted: ['d'], distinctBulgarianLowercase: true },
-	Е: { official: 'e', accepted: ['e'], distinctBulgarianLowercase: false },
-	Ж: { official: 'zh', accepted: ['j', 'zh'], distinctBulgarianLowercase: true },
-	З: { official: 'z', accepted: ['z'], distinctBulgarianLowercase: true },
-	И: { official: 'i', accepted: ['i'], distinctBulgarianLowercase: true },
-	Й: { official: 'y', accepted: ['y', 'i'], distinctBulgarianLowercase: true },
-	К: { official: 'k', accepted: ['k'], distinctBulgarianLowercase: true },
-	Л: { official: 'l', accepted: ['l'], distinctBulgarianLowercase: true },
-	М: { official: 'm', accepted: ['m'], distinctBulgarianLowercase: false },
-	Н: { official: 'n', accepted: ['n'], distinctBulgarianLowercase: false },
-	О: { official: 'o', accepted: ['o'], distinctBulgarianLowercase: false },
-	П: { official: 'p', accepted: ['p'], distinctBulgarianLowercase: true },
-	Р: { official: 'r', accepted: ['r'], distinctBulgarianLowercase: false },
-	С: { official: 's', accepted: ['s'], distinctBulgarianLowercase: false },
-	Т: { official: 't', accepted: ['t'], distinctBulgarianLowercase: true },
-	У: { official: 'u', accepted: ['ou', 'u'], distinctBulgarianLowercase: false },
-	Ф: { official: 'f', accepted: ['f'], distinctBulgarianLowercase: false },
-	Х: { official: 'h', accepted: ['h', 'kh'], distinctBulgarianLowercase: false },
-	Ц: { official: 'ts', accepted: ['ts', 'tz'], distinctBulgarianLowercase: true },
-	Ч: { official: 'ch', accepted: ['tch', 'ch'], distinctBulgarianLowercase: false },
-	Ш: { official: 'sh', accepted: ['ch', 'sh'], distinctBulgarianLowercase: true },
-	Щ: { official: 'sht', accepted: ['cht', 'sht'], distinctBulgarianLowercase: true },
-	Ъ: { official: 'a', accepted: ['a', 'eu', 'u'], distinctBulgarianLowercase: true },
-	Ь: { official: 'yo', accepted: ['y', 'i'], taughtAs: 'ьо', distinctBulgarianLowercase: true },
-	Ю: { official: 'yu', accepted: ['iou', 'yu', 'ju'], distinctBulgarianLowercase: true },
-	Я: { official: 'ya', accepted: ['ia', 'ya', 'ja'], distinctBulgarianLowercase: false }
+	А: letter('a', { fr: ['a'], en: ['a'] }, { distinctBulgarianLowercase: false }),
+	Б: letter('b', { fr: ['b'], en: ['b'] }, { distinctBulgarianLowercase: false }),
+	В: letter('v', { fr: ['v'], en: ['v'] }, { distinctBulgarianLowercase: true }),
+	Г: letter('g', { fr: ['g'], en: ['g'] }, { distinctBulgarianLowercase: true }),
+	Д: letter('d', { fr: ['d'], en: ['d'] }, { distinctBulgarianLowercase: true }),
+	Е: letter('e', { fr: ['e'], en: ['e'] }, { distinctBulgarianLowercase: false }),
+	Ж: letter('zh', { fr: ['j', 'zh'], en: ['zh'] }, { distinctBulgarianLowercase: true }),
+	З: letter('z', { fr: ['z'], en: ['z'] }, { distinctBulgarianLowercase: true }),
+	И: letter('i', { fr: ['i'], en: ['i'] }, { distinctBulgarianLowercase: true }),
+	Й: letter('y', { fr: ['y', 'i'], en: ['y', 'i'] }, { distinctBulgarianLowercase: true }),
+	К: letter('k', { fr: ['k'], en: ['k'] }, { distinctBulgarianLowercase: true }),
+	Л: letter('l', { fr: ['l'], en: ['l'] }, { distinctBulgarianLowercase: true }),
+	М: letter('m', { fr: ['m'], en: ['m'] }, { distinctBulgarianLowercase: false }),
+	Н: letter('n', { fr: ['n'], en: ['n'] }, { distinctBulgarianLowercase: false }),
+	О: letter('o', { fr: ['o'], en: ['o'] }, { distinctBulgarianLowercase: false }),
+	П: letter('p', { fr: ['p'], en: ['p'] }, { distinctBulgarianLowercase: true }),
+	Р: letter('r', { fr: ['r'], en: ['r'] }, { distinctBulgarianLowercase: false }),
+	С: letter('s', { fr: ['s'], en: ['s'] }, { distinctBulgarianLowercase: false }),
+	Т: letter('t', { fr: ['t'], en: ['t'] }, { distinctBulgarianLowercase: true }),
+	У: letter('u', { fr: ['ou', 'u'], en: ['u'] }, { distinctBulgarianLowercase: false }),
+	Ф: letter('f', { fr: ['f'], en: ['f'] }, { distinctBulgarianLowercase: false }),
+	Х: letter('h', { fr: ['h', 'kh'], en: ['h', 'kh'] }, { distinctBulgarianLowercase: false }),
+	Ц: letter('ts', { fr: ['ts', 'tz'], en: ['ts', 'tz'] }, { distinctBulgarianLowercase: true }),
+	Ч: letter('ch', { fr: ['tch', 'ch'], en: ['ch'] }, { distinctBulgarianLowercase: false }),
+	Ш: letter('sh', { fr: ['ch', 'sh'], en: ['sh'] }, { distinctBulgarianLowercase: true }),
+	Щ: letter('sht', { fr: ['cht', 'sht'], en: ['sht'] }, { distinctBulgarianLowercase: true }),
+	Ъ: letter('a', { fr: ['a', 'eu', 'u'], en: ['a', 'u'] }, { distinctBulgarianLowercase: true }),
+	Ь: letter(
+		'yo',
+		{ fr: ['y', 'i'], en: ['y'] },
+		{ taughtAs: 'ьо', distinctBulgarianLowercase: true }
+	),
+	Ю: letter(
+		'yu',
+		{ fr: ['iou', 'yu', 'ju'], en: ['yu', 'ju'] },
+		{ distinctBulgarianLowercase: true }
+	),
+	Я: letter(
+		'ya',
+		{ fr: ['ia', 'ya', 'ja'], en: ['ya', 'ja'] },
+		{ distinctBulgarianLowercase: false }
+	)
 };

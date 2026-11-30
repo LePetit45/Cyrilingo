@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { WORDS, type Word } from './content/corpus.js';
+import { getLearningContent } from './content/i18n/index.js';
 import { LETTERS } from './content/letters.js';
+import { LOCALES } from './locale.js';
 import {
 	answerRuns,
 	checkReading,
@@ -140,6 +142,28 @@ describe('checkReading', () => {
 				.join('');
 			expect(checkReading(word, latin).correct, word).toBe(true);
 		}
+	});
+
+	it.each(LOCALES)(
+		'[AC-67] accepts every corpus word spelled the %s way, with the phonetic transliteration',
+		(locale) => {
+			const { letters } = getLearningContent(locale);
+			for (const word of Object.keys(WORDS) as Word[]) {
+				const latin = transliterate(word, (letter) => letters[letter].phonetic);
+				expect(checkReading(word, latin).correct, `${word} → ${latin}`).toBe(true);
+			}
+		}
+	);
+
+	it('[AC-67] accepts English spellings in every language, mixed with French ones', () => {
+		expect(checkReading('ябълка', 'yabalka').correct).toBe(true);
+		expect(checkReading('ябълка', 'yăbălka').correct).toBe(true);
+		expect(checkReading('живот', 'zhivot').correct).toBe(true);
+		expect(checkReading('щастие', 'shtastie').correct).toBe(true);
+		expect(checkReading('юли', 'yuli').correct).toBe(true);
+		expect(checkReading('чорба', 'chorba').correct).toBe(true);
+		expect(checkReading('шапка', 'shapka').correct).toBe(true);
+		expect(checkReading('чаша', 'tchasha').correct).toBe(true);
 	});
 
 	it('aligns a correct answer letter by letter', () => {
