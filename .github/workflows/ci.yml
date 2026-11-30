@@ -39,6 +39,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check
+      # The component tests run in Chromium (Vitest browser mode).
+      - run: npx playwright install --with-deps chromium
       - run: npm run coverage
       - run: npm run ac:check
 

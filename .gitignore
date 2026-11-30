@@ -27,3 +27,7 @@ scripts/audio/bench-out/
 
 # Coverage (npm run coverage)
 /coverage
+
+# Vitest browser mode: screenshots of failed component tests
+__screenshots__/
+.vitest-attachments/

@@ -36,6 +36,7 @@ export default defineConfig({
 		name: 'web',
 		environment: 'node',
 		include: ['src/**/*.{test,spec}.{js,ts}'],
+		// Component tests run in a browser: vitest.components.config.ts.
 		exclude: ['src/**/*.svelte.{test,spec}.{js,ts}'],
 		expect: { requireAssertions: true }
 	}

@@ -7,6 +7,7 @@ export default defineConfig({
 		projects: [
 			'packages/core',
 			'apps/web',
+			'apps/web/vitest.components.config.ts',
 			'apps/api',
 			// The repository's own tooling (npm run ac:check).
 			{
@@ -33,6 +34,7 @@ export default defineConfig({
 				// Test helpers: fakes and fixtures only the tests run (FakeSpeechClient, the fake
 				// Google client, the throwaway databases, the in-memory API and stores).
 				'**/testing.ts',
+				'**/testing/**',
 				'apps/api/src/auth/google-testing.ts',
 				'apps/api/src/db/global-setup.ts',
 				// The API the end-to-end tests start, run by Playwright only.
