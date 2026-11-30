@@ -121,6 +121,47 @@ describe('createApiClient', () => {
 		expect(await createApiClient(offline).signOut()).toEqual({ ok: false, error: 'network' });
 	});
 
+	it('maps each call to its route', async () => {
+		const fetch = fakeFetch(200, {});
+		const client = createApiClient(fetch);
+		const progress = { completedLessons: ['l1'], examPassed: false };
+		await client.getAccount();
+		await client.setPassword({ newPassword: 'a new password' });
+		await client.getProgress();
+		await client.mergeProgress(progress);
+		await client.resetProgress();
+		await client.getWordLists();
+		await client.createWordList('Animaux');
+		await client.renameWordList('a1', 'Bêtes');
+		await client.deleteWordList('a1');
+		await client.addWordToList('a1', 'котка');
+		expect(
+			fetch.mock.calls.map(([path, init]) => `${init?.method} ${path} ${init?.body ?? ''}`)
+		).toEqual([
+			'GET /api/me ',
+			'PUT /api/me/password {"newPassword":"a new password"}',
+			'GET /api/progress ',
+			`PATCH /api/progress ${JSON.stringify(progress)}`,
+			'DELETE /api/progress ',
+			'GET /api/word-lists ',
+			'POST /api/word-lists {"name":"Animaux"}',
+			'PATCH /api/word-lists/a1 {"name":"Bêtes"}',
+			'DELETE /api/word-lists/a1 ',
+			'POST /api/word-lists/a1/words {"word":"котка"}'
+		]);
+	});
+
+	it('uses the browser fetch by default', async () => {
+		const fetch = fakeFetch(204);
+		vi.stubGlobal('fetch', fetch);
+		try {
+			expect(await createApiClient().signOut()).toEqual({ ok: true, value: undefined });
+			expect(fetch).toHaveBeenCalledWith('/api/auth/logout', expect.anything());
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('returns `network` when the API does not answer in time', async () => {
 		vi.useFakeTimers();
 		try {

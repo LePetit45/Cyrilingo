@@ -30,7 +30,7 @@ describe('letterOf / lettersIn', () => {
 });
 
 describe('normalizeAnswer', () => {
-	it('ignores case, accents, spaces and hyphens', () => {
+	it('[AC-5] ignores case, accents, spaces and hyphens', () => {
 		expect(normalizeAnswer(' Bălgaria ')).toBe('balgaria');
 		expect(normalizeAnswer('Sta-ra Za–gora')).toBe('starazagora');
 		expect(normalizeAnswer('ÉTÉ')).toBe('ete');
@@ -69,7 +69,7 @@ describe('officialTransliteration', () => {
 });
 
 describe('checkReading', () => {
-	it('accepts the French phonetic and the official transliterations', () => {
+	it('[AC-5] accepts the French phonetic and the official transliterations', () => {
 		expect(checkReading('шоколад', 'chokolad').correct).toBe(true);
 		expect(checkReading('шоколад', 'shokolad').correct).toBe(true);
 		expect(checkReading('България', 'beulgaria').correct).toBe(true);
@@ -77,7 +77,7 @@ describe('checkReading', () => {
 		expect(checkReading('щастие', 'chtastie').correct).toBe(true);
 	});
 
-	it('accepts both transliterations mixed within one word', () => {
+	it('[AC-5] accepts both transliterations mixed within one word', () => {
 		expect(checkReading('чаша', 'tchasha').correct).toBe(true);
 		expect(checkReading('чаша', 'chacha').correct).toBe(true);
 		expect(checkReading('къща', 'keusht').correct).toBe(false);
@@ -85,7 +85,32 @@ describe('checkReading', () => {
 		expect(checkReading('къща', 'keuchta').correct).toBe(true);
 	});
 
-	it('ignores case, accents, spaces and hyphens', () => {
+	it('[AC-5] accepts every variant SPEC.md lists for a letter, and nothing else', () => {
+		// SPEC.md › Exercises and answer checking, with a word using the letter.
+		const variants: [string, string, string[]][] = [
+			['къща', 'k_shta', ['a', 'eu', 'ă', 'u']],
+			['чай', 'cha_', ['y', 'i']],
+			['хляб', '_lyab', ['h', 'kh']],
+			['жаба', '_aba', ['j', 'zh']],
+			['цвете', '_vete', ['ts', 'tz']],
+			['юли', '_li', ['iou', 'yu', 'ju']],
+			['ябълка', '_balka', ['ia', 'ya', 'ja']],
+			['кутия', 'k_tiya', ['ou', 'u']],
+			['щастие', '_astie', ['cht', 'sht']],
+			['шапка', '_apka', ['ch', 'sh']],
+			['чаша', '_asha', ['tch', 'ch']]
+		];
+		for (const [word, pattern, accepted] of variants) {
+			for (const variant of accepted) {
+				const answer = pattern.replace('_', variant);
+				expect(checkReading(word, answer).correct, `${word} ${answer}`).toBe(true);
+			}
+			const wrong = pattern.replace('_', 'x');
+			expect(checkReading(word, wrong).correct, `${word} ${wrong}`).toBe(false);
+		}
+	});
+
+	it('[AC-5] ignores case, accents, spaces and hyphens', () => {
 		expect(checkReading('България', 'Bălgaria').correct).toBe(true);
 		expect(checkReading('ресторант', 'RES-TO RANT').correct).toBe(true);
 	});
@@ -101,7 +126,7 @@ describe('checkReading', () => {
 		expect(checkReading('шофьор', 'chofior').correct).toBe(true);
 	});
 
-	it('has no typo tolerance', () => {
+	it('[AC-5] has no typo tolerance', () => {
 		expect(checkReading('мама', 'mana').correct).toBe(false);
 		expect(checkReading('мама', 'mam').correct).toBe(false);
 		expect(checkReading('мама', 'mamaa').correct).toBe(false);

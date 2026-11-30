@@ -36,7 +36,7 @@ describe('a lesson session (repeating misses)', () => {
 		expect(progress(session)).toBeCloseTo(1 / 6);
 	});
 
-	it('does not move the progress bar on a wrong answer, and repeats the question later', () => {
+	it('[AC-4] does not move the progress bar on a wrong answer, and repeats the question later', () => {
 		let session = answer(start(), { correct: false, missedLetters: ['М'] });
 		expect(progress(session)).toBe(0);
 		expect(session.queue).toHaveLength(QUESTIONS.length);
@@ -57,7 +57,7 @@ describe('a lesson session (repeating misses)', () => {
 		expect(isFinished(session)).toBe(false);
 	});
 
-	it('ends once every question has been answered correctly', () => {
+	it('[AC-4] ends once every question has been answered correctly', () => {
 		let session = start();
 		let answers = 0;
 		while (!isFinished(session)) {
@@ -95,20 +95,20 @@ describe('a lesson session (repeating misses)', () => {
 describe('an exam session (no repeats)', () => {
 	const start = (questions = QUESTIONS) => createSession(questions, { repeatMisses: false });
 
-	it('moves on after a wrong answer, and every answer moves the progress bar', () => {
+	it('[AC-6] moves on after a wrong answer, and every answer moves the progress bar', () => {
 		const session = answer(start(), { correct: false });
 		expect(reading(session)).toBe('та');
 		expect(progress(session)).toBeCloseTo(1 / 6);
 	});
 
-	it('ends after one answer per question', () => {
+	it('[AC-6] ends after one answer per question', () => {
 		let session = start();
 		for (let i = 0; i < QUESTIONS.length; i++) session = answer(session, { correct: i % 2 === 0 });
 		expect(isFinished(session)).toBe(true);
 		expect(summarize(session)).toMatchObject({ total: 6, firstTry: 3 });
 	});
 
-	it('is passed with at least 90% correct answers', () => {
+	it('[AC-6] is passed with at least 90% correct answers', () => {
 		const exam = Array.from({ length: 30 }, () => QUESTIONS[0]);
 		const play = (wrong: number) => {
 			let session = start(exam);
@@ -120,7 +120,7 @@ describe('an exam session (no repeats)', () => {
 		expect(play(4)).toBe(false);
 	});
 
-	it('needs 27 correct answers out of 30', () => {
+	it('[AC-6] needs 27 correct answers out of 30', () => {
 		expect(examPassMark(30)).toBe(27);
 		expect(examPassMark(10)).toBe(9);
 	});

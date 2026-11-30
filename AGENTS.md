@@ -50,6 +50,7 @@ Before saying a change is done: `npm run lint && npm run check && npm run covera
 - **Acceptance criteria**: a new behavior gets an `[AC-n]` line in SPEC.md §12 and a test whose title contains `AC-n`. Never reuse or renumber an id.
 - **Schema changes**: a new numbered file in `apps/api/migrations/` (`0007_add_x.sql`). Never edit a migration that is already on `dev`.
 - Unit tests sit next to the code (`*.test.ts`); end-to-end tests import `test` from `e2e/test.ts` (it mutes Web Audio).
+- Svelte components and pages are tested in `*.svelte.test.ts` files, run in Chromium by Vitest browser mode (`apps/web/vitest.components.config.ts`): muted, with the API, navigation and URL faked by `apps/web/src/lib/ui/testing/`.
 - Modules are imported with `.js` extensions and the workspace aliases.
 
 ## Git workflow

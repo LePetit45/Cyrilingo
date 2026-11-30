@@ -39,7 +39,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check
-      - run: npm run test:unit -- --run
+      # The component tests run in Chromium (Vitest browser mode).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run coverage
+      - run: npm run ac:check
 
   e2e:
     name: End-to-end tests
