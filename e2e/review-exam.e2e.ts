@@ -11,7 +11,7 @@ test.describe('free review', () => {
 		await expect(page).toHaveURL(/\/$/);
 	});
 
-	test('asks 12 questions on completed lessons', async ({ page }) => {
+	test('[AC-7] asks 12 questions on completed lessons', async ({ page }) => {
 		await skipWelcome(page, { completedLessons: ['l1', 'l2'], examPassed: false });
 		await page.goto('/');
 		await page
@@ -32,7 +32,7 @@ test.describe('final exam', () => {
 		await page.getByRole('button', { name: 'Commencer l’épreuve' }).click();
 	});
 
-	test('awards the diploma at 90 % or more', async ({ page }) => {
+	test('[AC-6] awards the diploma at 90 % or more', async ({ page }) => {
 		// 3 mistakes out of 30 is still a pass. Missed questions never come back.
 		for (let i = 0; i < 3; i++) {
 			await page.getByRole('button', { name: 'Je ne sais pas' }).click();
@@ -52,7 +52,7 @@ test.describe('final exam', () => {
 		await expect(page.getByRole('link', { name: /Épreuve de Preslav.*Réussie/ })).toBeVisible();
 	});
 
-	test('fails below 90 %', async ({ page }) => {
+	test('[AC-6] fails below 90 %', async ({ page }) => {
 		for (let i = 0; i < 4; i++) {
 			await page.getByRole('button', { name: 'Je ne sais pas' }).click();
 			await page.getByRole('button', { name: 'Continuer' }).click();

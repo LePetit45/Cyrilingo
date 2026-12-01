@@ -17,6 +17,19 @@ jobs:
   checks:
     name: Lint, type check, unit tests
     runs-on: ubuntu-latest
+    # The API tests create throwaway databases on this server (apps/api/src/db/testing.ts).
+    # A CI-only server with a fixed throwaway password, reachable from this job only.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,11 +39,26 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check
-      - run: npm run test:unit -- --run
+      # The component tests run in Chromium (Vitest browser mode).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run coverage
+      - run: npm run ac:check
 
   e2e:
     name: End-to-end tests
     runs-on: ubuntu-latest
+    # The end-to-end API (apps/api/src/e2e-server.ts) runs on a fresh database of this server.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -46,3 +74,30 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  docker:
+    name: Docker stack
+    runs-on: ubuntu-latest
+    # Builds and starts compose.yaml as a host would, then checks the front end, the API (whose
+    # health needs the migrations to have run) and the MCP server, all through Nginx.
+    env:
+      PUBLIC_URL: http://localhost:8080
+      POSTGRES_PASSWORD: ci0throwaway0password
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait
+      - name: Smoke test through Nginx
+        run: |
+          set -eu
+          # --fail: any answer other than 2xx fails the step.
+          for path in / /alphabet /api/health; do
+            curl --fail --silent --show-error --output /dev/null "http://localhost:8080$path"
+          done
+          # No agent key: 401 with WWW-Authenticate: Bearer, so from the MCP route and not Nginx.
+          curl --silent --include --request POST http://localhost:8080/mcp \
+            --header 'Content-Type: application/json' --data '{}' | tee mcp.txt
+          grep --quiet --ignore-case '^www-authenticate: Bearer' mcp.txt
+      - if: ${{ failure() }}
+        run: docker compose logs
+      - if: ${{ always() }}
+        run: docker compose down --volumes

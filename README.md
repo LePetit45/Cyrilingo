@@ -1,132 +1,107 @@
 # Cyrilingo
 
-A web app to learn to read the Bulgarian Cyrillic alphabet, designed for native Latin-alphabet readers (French speakers first).
+A web app that teaches French and English speakers to read the Bulgarian Cyrillic alphabet: 10 short lessons, 30 letters, and a final exam with a diploma.
 
-See [docs/SPECIFICATIONS.md](docs/SPECIFICATIONS.md) for the product specification.
+- [SPEC.md](SPEC.md): what the app does and why, its acceptance criteria and decisions (the source of truth).
+- [AGENTS.md](AGENTS.md): the working rules for anyone, human or AI agent, who changes the code.
 
-## Status: v1.0.0
+## What it does
 
-Live at **https://cyrilingo.pages.dev**.
-
-The whole course is playable: the path of 10 lessons, letter discovery cards, the three exercise types with the in-app keyboard on touch devices, free review, the final exam (« L'Épreuve de Preslav ») with its diploma, the alphabet screen and the settings, all in the light, Duolingo-inspired design (spec §8). Letters, syllables and words come with recorded voice and a slow-playback button (spec §10.1). It works offline once opened.
-
-To try a local build like the real thing (production build, service worker, offline):
-
-```bash
-npm install
-npm run build && npm run preview
-```
-
-Then open http://localhost:4173, on a phone on the same network with `npm run preview -- --host`.
+- **The course**: a path of 10 lessons, each introducing 3 letters with discovery cards, then three kinds of questions (letter → sound, sound → letter, reading a word), an in-app keyboard on touch devices, free review, and the final exam, « The Preslav Trial » / « L'Épreuve de Preslav », passed at 90 %.
+- **Guests welcome**: the whole course is playable without an account; progress then stays in the browser.
+- **Accounts**: e-mail and password (argon2id hash) or Google sign-in, one account per person; a guest's progress is merged into the account at sign-in and follows the learner across devices.
+- **Personal word lists**: a signed-in learner saves words from the lessons into their own lists and reviews them.
+- **Read aloud**: signed in, lessons also ask to read words aloud, checked by Azure speech to text (bg-BG). Only the audio and the language are sent; nothing is stored.
+- **MCP server**: an AI agent can use the app as one learner, with that learner's agent key, at `<PUBLIC_URL>/mcp` (Streamable HTTP) or on stdio. 6 tools, each calling the same service as its HTTP route (SPEC.md › MCP tools).
+- **French or English interface**, chosen in the settings (default: the browser's language).
+- **Accessible**: works at 380, 768 and 1280 px, with the keyboard alone, and with at least 4.5:1 text contrast, all checked by tests.
 
 ## Stack
 
-- [SvelteKit](https://svelte.dev/docs/kit) + [Svelte 5](https://svelte.dev/docs/svelte) + TypeScript, built as a static site with `@sveltejs/adapter-static`
-- [Vitest](https://vitest.dev) for unit tests, [Playwright](https://playwright.dev) for end-to-end tests
-- ESLint + Prettier
-- Hosted on Cloudflare Pages
+| Part      | Technology                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| Front end | SvelteKit + Svelte 5 + TypeScript, built as a static site                                        |
+| Back end  | Hono REST API on Node.js                                                                         |
+| Database  | PostgreSQL 17 through Kysely, numbered SQL migrations                                            |
+| Auth      | own hashed session tokens (HttpOnly cookie), argon2id, Google OAuth with PKCE                    |
+| Speech    | Azure AI Speech (speech to text), behind a `SpeechClient` interface                              |
+| MCP       | official `@modelcontextprotocol/sdk`                                                             |
+| Tests     | Vitest (unit, services against a throwaway PostgreSQL, components in a browser), Playwright, axe |
+| Delivery  | Docker Compose (PostgreSQL, API, Nginx), GitHub Actions CI                                       |
+
+An npm workspaces monorepo:
+
+```
+packages/core/   # pure TypeScript shared by both sides: alphabet, content, lesson engine, answer checking
+apps/web/        # SvelteKit front end (static), talks to the API through /api only
+apps/api/        # Hono API: http/ and mcp/ → services/ → db/, auth/, speech/; migrations/
+e2e/             # Playwright end-to-end tests
+scripts/         # ac:check, icons, recordings
+```
+
+The layers and what each may do are described in [AGENTS.md](AGENTS.md) › Layers and enforced by ESLint where they can be.
 
 ## Getting started
 
-Requirements: Node.js 22.17 or later (the version used in CI is pinned in [`.nvmrc`](.nvmrc)).
+Requirements: Node.js (version in [`.nvmrc`](.nvmrc)) and a PostgreSQL 17 server of your own.
 
 ```bash
 npm install
+cp .env.dev.example .env   # then set DATABASE_URL
+npm run db:migrate         # migrations, then the seed
 npm run dev
 ```
 
-The app is served at http://localhost:5173.
+The app is at http://localhost:5173 and the API at http://localhost:3000; Vite forwards `/api` and `/mcp` to it.
 
-## Scripts
+Optional features turn themselves off when their settings are missing:
 
-| Command             | What it does                                                   |
-| ------------------- | -------------------------------------------------------------- |
-| `npm run dev`       | Start the development server with hot reload                   |
-| `npm run build`     | Build the static site into `build/`                            |
-| `npm run preview`   | Serve the production build locally (http://localhost:4173)     |
-| `npm run lint`      | Check formatting (Prettier) and lint (ESLint)                  |
-| `npm run format`    | Format all files with Prettier                                 |
-| `npm run check`     | Type check the project (`svelte-check`)                        |
-| `npm run test:unit` | Run unit tests in watch mode (add `-- --run` for a single run) |
-| `npm run test:e2e`  | Build the app and run the Playwright end-to-end tests          |
-| `npm test`          | Run unit tests once, then end-to-end tests                     |
-| `npm run icons`     | Regenerate the PWA icons from the favicon (see below)          |
+- **Google sign-in**: create an OAuth client of type "Web application" in the Google Cloud console, add `<PUBLIC_URL>/api/auth/google/callback` (in development `http://localhost:5173/api/auth/google/callback`) as a redirect URI, and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+- **Read aloud**: set `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` (the free F0 tier is enough; `SPEECH_DAILY_LIMIT` caps the tries of all learners together).
 
-### End-to-end tests
+## Commands
 
-Playwright needs its browsers installed once (and again after a Playwright upgrade):
+Run from the repository root.
 
-```bash
-npx playwright install chromium firefox webkit
-```
+| Command                | What it does                                                              |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `npm run dev`          | front end and API with hot reload                                         |
+| `npm run db:migrate`   | apply pending migrations, then the seed                                   |
+| `npm run lint`         | Prettier check + ESLint (including the layer boundaries)                  |
+| `npm run check`        | type check every workspace                                                |
+| `npm run test:unit`    | Vitest, all projects (add `-- --run` for a single run)                    |
+| `npm run coverage`     | all Vitest projects with coverage; fails under 80 % lines or branches     |
+| `npm run ac:check`     | fails if an acceptance criterion of SPEC.md has no test containing its id |
+| `npm run test:e2e`     | build, then Playwright end-to-end tests                                   |
+| `npm run --silent mcp` | MCP server on stdio (needs `DATABASE_URL`, `CYRILINGO_SESSION_TOKEN`)     |
+| `npm run audio`        | regenerate recordings with Azure TTS (needs `AZURE_SPEECH_*` in `.env`)   |
+| `npm run icons`        | regenerate the app icons from the favicon                                 |
 
-Tests import `test` and `expect` from [`e2e/test.ts`](e2e/test.ts), which disables Web Audio so sound effects don't play while tests run. [`e2e/answers.ts`](e2e/answers.ts) answers questions by reading the screen, and [`e2e/storage.ts`](e2e/storage.ts) starts the app with a given progress.
+## Tests
 
-Tests live in [`e2e/`](e2e) and run against the production build on desktop Chrome, Firefox and Safari plus mobile Chrome and Safari viewports. To run a single browser: `npm run test:e2e -- --project=chromium`.
+- **Unit and service tests** sit next to the code (`*.test.ts`). The API tests create a throwaway database (`cyrilingo_test_…`) on the server of `TEST_DATABASE_URL`, else `DATABASE_URL`, run the real migrations, and drop it. No test calls a real provider: speech uses `FakeSpeechClient`, Google a fake OAuth client.
+- **Component tests** (`*.svelte.test.ts`) render Svelte components and pages in headless Chromium with Vitest browser mode.
+- **End-to-end tests** (`e2e/*.e2e.ts`) run against the production build and an API on a fresh database, on desktop Chrome, Firefox and Safari and mobile Chrome and Safari. They mute every sound. Install the browsers once with `npx playwright install chromium firefox webkit`.
+- **Acceptance criteria**: every `[AC-n]` of SPEC.md has a test whose title contains its id, checked by `npm run ac:check`.
 
-## Project structure
-
-```
-src/
-├── app.html, app.css     # HTML shell (lang="fr") and global styles / design tokens
-├── lib/
-│   ├── core/             # Business logic: plain TypeScript, no Svelte (see below)
-│   │   ├── content/      # Letters, lessons, corpus (typed data + invariant tests)
-│   │   ├── engine/       # Question composition, distractors, sessions (progress model)
-│   │   ├── reading.ts    # Transliteration and typed-answer checking
-│   │   └── progress.ts   # localStorage persistence of progress and settings
-│   ├── i18n/             # UI strings (locales/) and learning content (content/), per locale
-│   ├── ui/               # Svelte components
-│   │   ├── session/      # Question player shared by lessons, free review and exam
-│   │   ├── state/        # Reactive app state wrapping core/progress.ts
-│   │   └── audio/        # Synthesized sound effects, recorded voice lookup
-│   ├── pwa/              # Web app manifest
-│   └── assets/           # Images and icons imported by the app
-├── routes/
-│   ├── (tabs)/           # Pages with the bottom tab bar: path, alphabet, settings, about
-│   └── (play)/           # Full-screen pages: lesson/[id], review, exam
-└── service-worker/       # Offline support (own tsconfig, WebWorker types)
-e2e/                      # Playwright end-to-end tests
-scripts/                  # Maintenance scripts (icon generation)
-static/                   # Files served as-is
-```
-
-Modules inside `src/lib` are imported through the `#lib` alias with a `.js` extension, e.g. `import { m } from '#lib/i18n/index.js'`.
-
-### Architecture rule
-
-All business logic (alphabet data, lessons, corpus, lesson engine, answer checking, progress persistence) lives in `src/lib/core/` as plain TypeScript modules with **no dependency on Svelte or SvelteKit**. Svelte is only used for the UI, so the framework can be swapped later. ESLint enforces this: `src/lib/core/` and `src/lib/i18n/` cannot import `svelte`, `$app/*`, `.svelte` files or UI components, and cannot contain `.svelte.ts` rune modules. Unit tests sit next to the code they test (`*.test.ts`).
-
-### UI strings
-
-No text is hard-coded in components. UI strings live in [`src/lib/i18n/locales/fr.ts`](src/lib/i18n/locales/fr.ts) and are used through `m` (`m.app.name`). French is the reference catalog: the `Messages` type is derived from it, so adding English means adding `locales/en.ts` typed as `Messages` and registering it in [`src/lib/i18n/index.ts`](src/lib/i18n/index.ts).
-
-### Font and Bulgarian letter shapes
-
-The app uses [Sofia Sans](https://fonts.google.com/specimen/Sofia+Sans) (variable), self-hosted through `@fontsource-variable/sofia-sans` so it works offline and makes no third-party requests. Bulgarian Cyrillic is the font's **default** design: д, т, л, в, г… are drawn with their Bulgarian shapes unless the text is tagged `lang="ru"`, which switches to the Russian forms through the OpenType `locl` feature. This was checked in Chromium, Firefox and WebKit.
-
-All Bulgarian text should go through the [`Cyrillic`](src/lib/ui/Cyrillic.svelte) component, which tags it `lang="bg"` so fallback fonts that localize Cyrillic also pick the Bulgarian shapes.
-
-## PWA and offline support
-
-Cyrilingo is an installable PWA that works fully offline once it has been opened once (spec §10). It uses SvelteKit's built-in service worker ([`src/service-worker/index.ts`](src/service-worker/index.ts)), with no extra dependency:
-
-- On install, it precaches everything the build produces: the prerendered pages, the web manifest, JS/CSS, the Sofia Sans `woff2` files, the icons and the files in `static/`. Precached files are then served cache-first; any other request goes to the network.
-- Files under `_app/immutable/` have content-hashed names, so they live in a cache that is kept across deploys: an update only downloads new or changed files. Pages and `static/` files live in a cache tied to the build version, which is dropped when a new version activates.
-- A new version takes over once every tab of the old one is closed (no forced reload in the middle of a lesson).
-- **Audio** (letters and words): import the files from `src/lib` (for example with `import.meta.glob`) rather than putting them in `static/`. They then get content-hashed names, are precached automatically and are only downloaded again when they change. `vite.config.ts` keeps `.opus`/`.mp3` files from being inlined as data URIs.
-
-The manifest is built from [`src/lib/pwa/manifest.ts`](src/lib/pwa/manifest.ts) (name and description come from the i18n catalog; a unit test keeps its colors in sync with `src/app.css`). The PNG icons in `src/lib/assets/icons/` are rendered from `favicon.svg` with `npm run icons` (it uses Playwright's Chromium); rerun it and commit the PNGs whenever the favicon changes.
-
-[`e2e/pwa.e2e.ts`](e2e/pwa.e2e.ts) checks that the app reloads offline, served by the service worker, in every browser. Under `npm run dev` the build file lists are empty, so only `static/` files get cached; try offline behavior on the production build (`npm run build && npm run preview`). To start from a clean state while debugging, unregister it in the browser dev tools (Application › Service workers).
+CI runs lint, type check, coverage, `ac:check`, the end-to-end tests and a smoke test of the Docker stack on every pull request.
 
 ## Deployment
 
-The site is deployed by Cloudflare Pages through its Git integration: `main` goes to production at https://cyrilingo.pages.dev and every pull request gets a preview deployment. Pages project settings:
+The app runs as a Docker Compose stack ([`compose.yaml`](compose.yaml)), built from the repository on any host that can run Docker Compose.
 
-- Framework preset: None (the SvelteKit preset expects `adapter-cloudflare` and its `.svelte-kit/cloudflare` output)
-- Build command: `npm run build`
-- Build output directory: `build`
-- Node.js version: read from `.nvmrc`
+| Service | What it does                                                                                                          |
+| ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `db`    | PostgreSQL 17, data in the `db-data` volume; no published port                                                        |
+| `api`   | at each start, applies the pending migrations and the seed, then starts the Hono server                               |
+| `web`   | Nginx: the static front end, `/api` and `/mcp` forwarded to `api`; the only published port, `WEB_PORT` (default 8080) |
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs lint, type check, unit tests and end-to-end tests on every pull request (not again on `main` after the merge; it can also be started by hand from the Actions tab).
+1. Put an HTTPS reverse proxy in front of `WEB_PORT`: the app does not handle TLS.
+2. Set the stack's environment variables (see [`.env.example`](.env.example)): `PUBLIC_URL` (the `https://` origin learners open), `POSTGRES_PASSWORD` (letters and digits only), `TRUST_PROXY=true`, and optionally `WEB_PORT`, `GOOGLE_*`, `AZURE_SPEECH_*`, `SPEECH_DAILY_LIMIT`.
+3. `docker compose up --build --detach`.
+
+A merge into `main` is a release, and is what gets deployed.
+
+## Contributing
+
+One branch and one pull request into `dev` per change; a release is a pull request from `dev` into `main` that bumps the version, followed by a GitHub release. Everything committed is in English, except the learner-facing text of the locale files. Details in [AGENTS.md](AGENTS.md).

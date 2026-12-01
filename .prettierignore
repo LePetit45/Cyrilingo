@@ -6,7 +6,4 @@ bun.lock
 bun.lockb
 
 # Miscellaneous
-/static/
-
-# Hand-written docs (formatting kept as authored)
-/docs/
+/apps/web/static/

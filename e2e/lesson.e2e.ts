@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 	await skipWelcome(page);
 });
 
-test('completes a lesson from start to finish', async ({ page }) => {
+test('[AC-3] [AC-4] completes a lesson from start to finish', async ({ page }) => {
 	await page.goto('/lesson/l3');
 
 	// Discovery cards for the 3 new letters.
@@ -34,6 +34,44 @@ test('completes a lesson from start to finish', async ({ page }) => {
 
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: /Leçon 3 .*Terminée/ })).toBeVisible();
+});
+
+test('[AC-4] a missed question comes back later with its choices reshuffled', async ({ page }) => {
+	await page.goto('/lesson/l3');
+	for (let i = 0; i < 3; i++)
+		await page.getByRole('button', { name: /Suivant|Aux questions/ }).click();
+
+	// Every multiple-choice question is missed once. Each one may come back in the same order by
+	// chance (1 in 24), but not all of them: at least one must come back reshuffled.
+	const choices = page.locator('.choices button > :last-child');
+	const missed = new Map<string, string[]>();
+	const reshuffled: boolean[] = [];
+	for (;;) {
+		await expect(page.locator('.feedback')).toHaveCount(0);
+		const prompt = page.locator('.prompt');
+		if (!(await prompt.count())) break;
+		if (!(await choices.count())) {
+			await answerCorrectly(page);
+			continue;
+		}
+		const question = `${await prompt.innerText()} ${await page.locator('.shown').innerText()}`;
+		const order = await choices.allInnerTexts();
+		const before = missed.get(question);
+		if (before) {
+			expect([...order].sort()).toEqual([...before].sort());
+			reshuffled.push(order.join() !== before.join());
+			await answerCorrectly(page);
+		} else {
+			missed.set(question, order);
+			await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+			await page.getByRole('button', { name: 'Continuer' }).click();
+		}
+	}
+
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Leçon terminée/);
+	expect(missed.size).toBeGreaterThanOrEqual(6);
+	expect(reshuffled).toHaveLength(missed.size);
+	expect(reshuffled).toContain(true);
 });
 
 test('highlights the wrong letters of a reading', async ({ page }) => {
