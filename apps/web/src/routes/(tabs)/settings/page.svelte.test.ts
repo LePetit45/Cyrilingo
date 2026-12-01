@@ -6,6 +6,7 @@ import { m } from '#lib/i18n/index.js';
 import { account } from '#lib/ui/state/account.svelte.js';
 import { app } from '#lib/ui/state/app.svelte.js';
 import { asGuest, asSignedIn, at } from '#lib/ui/testing/component.js';
+import TabBar from '#lib/ui/TabBar.svelte';
 import SettingsPage from './+page.svelte';
 
 const KEY = 'a'.repeat(43);
@@ -192,5 +193,19 @@ describe('settings page, language', () => {
 		await page.getByRole('radio', { name: 'Français' }).click();
 		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Réglages');
 		expect(app.settings.language).toBe('fr');
+	});
+
+	it('[AC-65] switches the navigation bar too, without a reload', async () => {
+		await render(TabBar);
+		await render(SettingsPage);
+		const nav = page.getByRole('navigation');
+		await expect.element(nav.getByRole('link', { name: 'Parcours' })).toBeVisible();
+
+		await page.getByRole('radio', { name: 'English' }).click();
+		await expect.element(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+		await expect.element(nav.getByRole('link', { name: 'Path' })).toBeVisible();
+		await expect.element(nav.getByRole('link', { name: 'More' })).toBeVisible();
+
+		await page.getByRole('radio', { name: 'Français' }).click();
 	});
 });

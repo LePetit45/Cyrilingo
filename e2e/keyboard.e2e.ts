@@ -4,7 +4,7 @@ import { skipWelcome } from './storage.js';
 import { expect, test } from './test.js';
 
 // The main flow with the keyboard alone (SPEC.md › Keyboard and focus): open the suggested lesson,
-// read the cards, answer every question, finish; the focused element always shows its ring.
+// read the cards, answer every question, finish; the focused control always shows its ring.
 
 /** The focused element and what its focus ring looks like; null when nothing has the focus. */
 function focused(page: Page) {
@@ -21,6 +21,7 @@ function focused(page: Page) {
 		return {
 			name: (element.getAttribute('aria-label') ?? element.textContent ?? '').trim(),
 			id: element.id,
+			fromCode: element.getAttribute('tabindex') === '-1',
 			focusVisible: element.matches(':focus-visible'),
 			outline: `${style.outlineStyle} ${parseFloat(style.outlineWidth)}px ${style.outlineColor}`,
 			expected: `solid 3px ${focusColor}`
@@ -28,10 +29,14 @@ function focused(page: Page) {
 	});
 }
 
-/** Checks that the focused element, if any, shows the focus ring. */
+/** Checks that the focused control, if any, shows the focus ring; a heading focused from code has none. */
 async function expectFocusRing(page: Page) {
 	const element = await focused(page);
 	if (!element) return;
+	if (element.fromCode) {
+		expect(element.outline, `no focus ring on « ${element.name} »`).toMatch(/^none /);
+		return;
+	}
 	expect(element.focusVisible, `:focus-visible on « ${element.name} »`).toBe(true);
 	expect(element.outline, `focus ring of « ${element.name} »`).toBe(element.expected);
 }

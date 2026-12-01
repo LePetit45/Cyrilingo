@@ -321,7 +321,7 @@ A shared `+error.svelte` page catches anything unexpected with a sentence and a 
 
 ### Keyboard and focus
 
-The main flow (open the suggested lesson, read the cards, answer every question, finish) works with the **keyboard alone**: Tab / Shift+Tab, Enter, Space, keys 1–4 on MCQs, typing on readings, Escape to leave. The focused element always shows a visible ring (`:focus-visible`, 3 px, `--color-focus`), never removed. Dialogs trap focus and give it back on close.
+The main flow (open the suggested lesson, read the cards, answer every question, finish) works with the **keyboard alone**: Tab / Shift+Tab, Enter, Space, keys 1–4 on MCQs, typing on readings, Escape to leave. The focused control always shows a visible ring (`:focus-visible`, 3 px, `--color-focus`), never removed. A heading that only receives the focus from code (`tabindex="-1"`, to bring screen readers to a new question or a result) is not a control and shows no ring. Dialogs trap focus and give it back on close.
 
 ### Contrast
 
@@ -540,7 +540,7 @@ Local development: a PostgreSQL server of one's own at `DATABASE_URL`, then `npm
 - [AC-60] Component styles take colour, spacing, font size, font family and radius only from design tokens.
 - [AC-61] Every screen has no horizontal scrolling at 380, 768 and 1280 pixels wide.
 - [AC-62] Every screen that loads data shows a loading, an empty, an error and a success state, and the error is a sentence from the locale file.
-- [AC-63] Lesson 1 can be completed with the keyboard alone, and the focused element always has a visible focus ring.
+- [AC-63] Lesson 1 can be completed with the keyboard alone, and the focused control always has a visible focus ring; a heading focused from code has none.
 - [AC-64] axe-core reports no `color-contrast` violation (4.5:1) on any screen.
 - [AC-65] Choosing a language in the settings switches the interface and the learning content to it at once, without a reload, sets `<html lang>` (Bulgarian text keeps `lang="bg"`), and the choice survives a reload.
 - [AC-66] Until a language is chosen, the interface follows the browser's language when it is French or English, and is in French otherwise.
