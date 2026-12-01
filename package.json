@@ -1,7 +1,7 @@
 {
 	"name": "cyrilingo",
 	"private": true,
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Learn to read the Bulgarian Cyrillic alphabet.",
 	"type": "module",
 	"engines": {

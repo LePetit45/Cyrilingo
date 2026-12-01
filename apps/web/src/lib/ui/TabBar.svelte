@@ -7,7 +7,8 @@
 	// Hidden during lessons, free review and the exam.
 	type Tab = 'path' | 'alphabet' | 'review' | 'lists' | 'more';
 
-	const tabs: { id: Tab; href: string; label: string; matches: string[] }[] = [
+	// Derived, so the labels follow a language change: the bar stays mounted across pages.
+	const tabs: { id: Tab; href: string; label: string; matches: string[] }[] = $derived([
 		{ id: 'path', href: resolve('/(tabs)'), label: m.nav.path, matches: [resolve('/(tabs)')] },
 		{
 			id: 'alphabet',
@@ -34,7 +35,7 @@
 				resolve('/(tabs)/signup')
 			]
 		}
-	];
+	]);
 
 	const isActive = (matches: string[]) =>
 		matches.some((path) => page.url.pathname.replace(/\/$/, '') === path.replace(/\/$/, ''));

@@ -155,6 +155,22 @@ describe('answer feedback', () => {
 		await expect.element(page.getByRole('button', { name: 'j', exact: true })).toBeDisabled();
 	});
 
+	it('[AC-63] moves focus to the next question without a ring on its heading', async () => {
+		asGuest();
+		await play([
+			{ kind: 'soundToLetter', letter: 'Ш', choices: ['Ш', 'Щ', 'Ч', 'Ж'] },
+			{ kind: 'soundToLetter', letter: 'Ж', choices: ['Ш', 'Щ', 'Ч', 'Ж'] }
+		]);
+		await expect.element(page.getByText('« ch »')).toBeVisible();
+		await userEvent.keyboard('1');
+		await expect.element(continueButton()).toBeVisible();
+		await userEvent.keyboard('{Enter}');
+		await expect.element(page.getByText('« j »')).toBeVisible();
+		const heading = document.activeElement as HTMLElement;
+		expect(heading.textContent).toBe(m.question.soundToLetter);
+		expect(getComputedStyle(heading).outlineStyle).toBe('none');
+	});
+
 	it('asks a letter for a sound, and counts a missed exam question once', async () => {
 		asGuest();
 		await play(

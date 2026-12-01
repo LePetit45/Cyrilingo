@@ -185,6 +185,12 @@ button {
 	outline-offset: 3px;
 }
 
+/* A heading that only receives focus from code (tabindex="-1", to guide screen readers to the new
+   content) is not a control: browsers still match :focus-visible after a key press, so hide it. */
+[tabindex='-1']:focus {
+	outline: none;
+}
+
 /* Visible to screen readers only. */
 .visually-hidden {
 	position: absolute;
