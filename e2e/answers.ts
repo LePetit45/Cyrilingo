@@ -2,17 +2,46 @@ import { expect, type Page } from '@playwright/test';
 import { BULGARIAN_ALPHABET, type BulgarianLetter } from '@cyrilingo/core/alphabet.js';
 import { LETTERS } from '@cyrilingo/core/content/letters.js';
 import { lettersIn } from '@cyrilingo/core/reading.js';
-import { fr } from '@cyrilingo/core/content/i18n/fr.js';
+import { getLearningContent } from '@cyrilingo/core/content/i18n/index.js';
+import type { Locale } from '@cyrilingo/core/locale.js';
 
-// Answers questions the way a learner who knows every letter would, reading the screen.
+// Answers questions the way a learner who knows every letter would, reading the screen, in the
+// interface language (French unless told otherwise).
+
+/** The interface text these helpers read or click, per language. */
+const UI = {
+	fr: {
+		answerLabel: 'Ta lecture, en lettres latines',
+		keyboard: 'Clavier',
+		check: 'Vérifier',
+		readAloud: 'Lis ce mot à voix haute',
+		cantSpeak: 'Je ne peux pas parler',
+		letterToSound: 'Comment se lit cette lettre ?',
+		soundToLetter: 'Quelle lettre fait ce son ?',
+		wrong: 'Pas tout à fait',
+		continue: 'Continuer'
+	},
+	en: {
+		answerLabel: 'Your reading, in Latin letters',
+		keyboard: 'Keyboard',
+		check: 'Check',
+		readAloud: 'Read this word aloud',
+		cantSpeak: 'I can’t speak now',
+		letterToSound: 'How do you read this letter?',
+		soundToLetter: 'Which letter makes this sound?',
+		wrong: 'Not quite',
+		continue: 'Continue'
+	}
+} satisfies Record<Locale, Record<string, string>>;
 
 function letterShown(glyphs: string): BulgarianLetter {
 	const combination = BULGARIAN_ALPHABET.find((letter) => LETTERS[letter].taughtAs === glyphs);
 	return combination ?? (glyphs[0].toLocaleUpperCase('bg') as BulgarianLetter);
 }
 
-function letterWithSound(sound: string): BulgarianLetter {
-	return BULGARIAN_ALPHABET.find((letter) => fr.letters[letter].phonetic === sound)!;
+function letterWithSound(sound: string, locale: Locale): BulgarianLetter {
+	const { letters } = getLearningContent(locale);
+	return BULGARIAN_ALPHABET.find((letter) => letters[letter].phonetic === sound)!;
 }
 
 function glyphOf(letter: BulgarianLetter): string {
@@ -25,9 +54,9 @@ async function chooseByLabel(page: Page, label: string) {
 }
 
 /** Types an answer, on the in-app keyboard on touch devices, in the text field otherwise. */
-export async function typeAnswer(page: Page, answer: string) {
-	const field = page.getByRole('textbox', { name: 'Ta lecture, en lettres latines' });
-	const keyboard = page.getByRole('group', { name: 'Clavier' });
+export async function typeAnswer(page: Page, answer: string, locale: Locale = 'fr') {
+	const field = page.getByRole('textbox', { name: UI[locale].answerLabel });
+	const keyboard = page.getByRole('group', { name: UI[locale].keyboard });
 	await field.or(keyboard).waitFor();
 	if (await field.count()) {
 		await field.fill(answer);
@@ -35,22 +64,23 @@ export async function typeAnswer(page: Page, answer: string) {
 		return;
 	}
 	for (const key of answer) await keyboard.getByRole('button', { name: key, exact: true }).click();
-	await page.getByRole('button', { name: 'Vérifier' }).click();
+	await page.getByRole('button', { name: UI[locale].check }).click();
 }
 
 /** The prompt of a read-aloud question, asked in the lessons of a signed-in learner. */
-export const READ_ALOUD_PROMPT = 'Lis ce mot à voix haute';
+export const READ_ALOUD_PROMPT = UI.fr.readAloud;
 
 /**
  * Skips the read-aloud question on screen, if any, with « Je ne peux pas parler »: that drops the
  * other read-aloud questions of the lesson too.
  */
-export async function skipReadAloud(page: Page) {
+export async function skipReadAloud(page: Page, locale: Locale = 'fr') {
 	await expect(page.locator('.feedback')).toHaveCount(0);
 	const prompt = page.locator('.prompt');
-	if ((await prompt.count()) && (await prompt.innerText()) === READ_ALOUD_PROMPT) {
-		await page.getByRole('button', { name: 'Je ne peux pas parler' }).click();
-		await expect(prompt.filter({ hasText: READ_ALOUD_PROMPT })).toHaveCount(0);
+	const readAloud = UI[locale].readAloud;
+	if ((await prompt.count()) && (await prompt.innerText()) === readAloud) {
+		await page.getByRole('button', { name: UI[locale].cantSpeak }).click();
+		await expect(prompt.filter({ hasText: readAloud })).toHaveCount(0);
 	}
 }
 
@@ -59,23 +89,26 @@ export async function skipReadAloud(page: Page) {
  * Latin letters of a reading. Waits for the previous feedback to be gone first.
  */
 export async function rightAnswer(
-	page: Page
+	page: Page,
+	locale: Locale = 'fr'
 ): Promise<{ kind: 'choice'; label: string } | { kind: 'reading'; text: string }> {
+	const ui = UI[locale];
 	await expect(page.locator('.feedback')).toHaveCount(0);
 	const prompt = (await page.locator('.prompt').innerText()).replace(/\s+/g, ' ');
-	if (prompt === 'Comment se lit cette lettre ?') {
+	if (prompt === ui.letterToSound) {
 		const letter = letterShown(await page.locator('.shown').innerText());
-		return { kind: 'choice', label: fr.letters[letter].phonetic };
+		return { kind: 'choice', label: getLearningContent(locale).letters[letter].phonetic };
 	}
-	if (prompt === 'Quelle lettre fait ce son ?') {
-		const sound = (await page.locator('.shown').innerText()).replace(/[«»\s]/g, '');
-		return { kind: 'choice', label: glyphOf(letterWithSound(sound)) };
+	if (prompt === ui.soundToLetter) {
+		const sound = (await page.locator('.shown').innerText()).replace(/[«»“”\s]/g, '');
+		return { kind: 'choice', label: glyphOf(letterWithSound(sound, locale)) };
 	}
+	// Spelled the way of the interface language: « j » for Ж in French, « zh » in English.
 	const reading = (await page.locator('.shown').innerText()).trim();
 	return {
 		kind: 'reading',
 		text: lettersIn(reading)
-			.map((letter) => LETTERS[letter].accepted[0])
+			.map((letter) => LETTERS[letter].spellings[locale][0])
 			.join('')
 	};
 }
@@ -87,14 +120,15 @@ export async function rightAnswer(
  */
 export async function answerCorrectly(
 	page: Page,
-	{ readAloud = 'skip' }: { readAloud?: 'skip' | 'keep' } = {}
+	{ readAloud = 'skip', locale = 'fr' }: { readAloud?: 'skip' | 'keep'; locale?: Locale } = {}
 ) {
-	if (readAloud === 'skip') await skipReadAloud(page);
-	const answer = await rightAnswer(page);
+	const ui = UI[locale];
+	if (readAloud === 'skip') await skipReadAloud(page, locale);
+	const answer = await rightAnswer(page, locale);
 	if (answer.kind === 'choice') await chooseByLabel(page, answer.label);
-	else await typeAnswer(page, answer.text);
+	else await typeAnswer(page, answer.text, locale);
 	const feedback = page.locator('.feedback');
-	await expect(feedback).not.toContainText('Pas tout à fait');
-	await feedback.getByRole('button', { name: 'Continuer' }).click();
-	if (readAloud === 'skip') await skipReadAloud(page);
+	await expect(feedback).not.toContainText(ui.wrong);
+	await feedback.getByRole('button', { name: ui.continue }).click();
+	if (readAloud === 'skip') await skipReadAloud(page, locale);
 }

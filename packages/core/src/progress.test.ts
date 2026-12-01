@@ -92,16 +92,35 @@ describe('settings persistence', () => {
 		expect(loadSettings(memoryStore())).toEqual({
 			sound: true,
 			soundEffects: true,
-			welcomed: false
+			welcomed: false,
+			language: null
 		});
 	});
 
 	it('round-trips, falling back to defaults for missing or invalid values', () => {
 		const store = memoryStore();
-		saveSettings(store, { sound: false, soundEffects: false, welcomed: true });
-		expect(loadSettings(store)).toEqual({ sound: false, soundEffects: false, welcomed: true });
+		saveSettings(store, { sound: false, soundEffects: false, welcomed: true, language: 'en' });
+		expect(loadSettings(store)).toEqual({
+			sound: false,
+			soundEffects: false,
+			welcomed: true,
+			language: 'en'
+		});
 		store.data['cyrilingo.settings.v1'] = JSON.stringify({ sound: 0, welcomed: true });
-		expect(loadSettings(store)).toEqual({ sound: true, soundEffects: true, welcomed: true });
+		expect(loadSettings(store)).toEqual({
+			sound: true,
+			soundEffects: true,
+			welcomed: true,
+			language: null
+		});
+	});
+
+	it('[AC-65] keeps the chosen language, and follows the browser for an unknown one', () => {
+		const store = memoryStore();
+		saveSettings(store, { ...DEFAULT_SETTINGS, language: 'en' });
+		expect(loadSettings(store).language).toBe('en');
+		store.data['cyrilingo.settings.v1'] = JSON.stringify({ language: 'de' });
+		expect(loadSettings(store).language).toBeNull();
 	});
 });
 

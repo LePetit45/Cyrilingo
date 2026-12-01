@@ -1,4 +1,5 @@
 import type { BulgarianLetter } from '../alphabet.js';
+import type { Locale } from '../locale.js';
 
 /** The four letter groups of the path, in course order (spec §3.2, §4.1). */
 export const SECTION_IDS = ['allies', 'falseFriends', 'greekCousins', 'newcomers'] as const;
@@ -10,8 +11,15 @@ export interface LetterData {
 	/** Official Bulgarian transliteration (2009 system), as shown on signs and passports (spec §3.4). */
 	official: string;
 	/**
-	 * Latin spellings accepted for this letter in typed answers (spec §5.3), lowercase ASCII only:
-	 * answers are compared after removing case and accents, so « ă » is covered by « a ».
+	 * Latin spellings of this letter for speakers of each language, lowercase ASCII only: answers
+	 * are compared after removing case and accents, so « ă » is covered by « a ». Each list holds
+	 * the language's phonetic transliteration and the official one (SPEC.md › UI › Languages).
+	 */
+	spellings: Readonly<Record<Locale, readonly string[]>>;
+	/**
+	 * Latin spellings accepted for this letter in typed answers (spec §5.3): the union of
+	 * `spellings` over every language, French ones first, so a learner who switches language keeps
+	 * passing. The first one is the letter's usual spelling.
 	 */
 	accepted: readonly string[];
 	/**

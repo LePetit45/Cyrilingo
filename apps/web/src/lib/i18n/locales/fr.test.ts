@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { m } from '../index.js';
+import { currentLocale, getMessages, m } from '../index.js';
 import { fr } from './fr.js';
 
 /** Every message of a catalog with its path, functions called with sample arguments. */
@@ -17,8 +17,10 @@ function messages(node: unknown, path = ''): [string, unknown][] {
 }
 
 describe('French catalog', () => {
-	it('is the catalog of the app', () => {
-		expect(m).toBe(fr);
+	it('is the catalog of the app until another language is chosen', () => {
+		expect(currentLocale()).toBe('fr');
+		expect(getMessages('fr')).toBe(fr);
+		expect(m.app.tagline).toBe(fr.app.tagline);
 	});
 
 	it('only holds non-empty text, messages with arguments included', () => {

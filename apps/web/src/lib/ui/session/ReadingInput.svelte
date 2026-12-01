@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { m } from '#lib/i18n/index.js';
+	import { currentLocale, m } from '#lib/i18n/index.js';
 	import { isShortcutBlocked } from '../keyboard.js';
 	import OnScreenKeyboard from './OnScreenKeyboard.svelte';
 
-	// Answer input of a reading question (spec §5.4): the in-app AZERTY keyboard on touch devices
-	// (the native one never opens), a plain text field typed with the physical keyboard elsewhere.
+	// Answer input of a reading question (spec §5.4): the in-app keyboard on touch devices, in the
+	// interface language's layout (the native one never opens), a plain text field typed with the
+	// physical keyboard elsewhere.
 	// Enter submits; the session's « Vérifier » button does too.
 	let {
 		value = $bindable(''),
@@ -72,7 +73,7 @@
 			bind:value
 			{disabled}
 			type="text"
-			lang="fr"
+			lang={currentLocale()}
 			placeholder={m.question.answerPlaceholder}
 			autocomplete="off"
 			autocapitalize="off"

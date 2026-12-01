@@ -1,6 +1,6 @@
 # Cyrilingo
 
-A web app to learn to read the Bulgarian Cyrillic alphabet, designed for native Latin-alphabet readers (French speakers first).
+A web app to learn to read the Bulgarian Cyrillic alphabet, designed for native Latin-alphabet readers (French and English speakers).
 
 See [SPEC.md](SPEC.md) for the product specification and [AGENTS.md](AGENTS.md) for the working rules.
 

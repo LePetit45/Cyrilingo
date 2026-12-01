@@ -138,7 +138,7 @@
 			<div class="letter">
 				<p class="answer">
 					<Cyrillic class="glyph">{letterGlyph(question.letter)}</Cyrillic>
-					→ <strong>« {phoneticOf(question.letter)} »</strong>
+					→ <strong>{m.common.quote(phoneticOf(question.letter))}</strong>
 					{#if officialOf(question.letter) !== phoneticOf(question.letter)}
 						<span class="official">({officialOf(question.letter)})</span>
 					{/if}

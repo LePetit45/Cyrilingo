@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BULGARIAN_ALPHABET, toLowercase, type BulgarianLetter } from '../alphabet.js';
+import { LOCALES } from '../locale.js';
 import { getLesson, LESSONS, lessonIntroducing, lettersKnownIn } from './course.js';
 import { LETTERS } from './letters.js';
 import { isSpelledBy } from './testing.js';
@@ -80,6 +81,24 @@ describe('LETTERS', () => {
 		for (const [letter, data] of entries) {
 			expect(isSpelledBy(data.taughtAs ?? toLowercase(letter), data.official)).toBe(true);
 		}
+	});
+
+	it.each(LOCALES)('[AC-67] spells every letter the official way in %s too', (locale) => {
+		const own = (letter: BulgarianLetter) => LETTERS[letter].spellings[locale];
+		for (const [letter, data] of entries) {
+			expect(own(letter).length).toBeGreaterThan(0);
+			for (const variant of own(letter)) expect(variant).toMatch(/^[a-z]+$/);
+			expect(isSpelledBy(data.taughtAs ?? toLowercase(letter), data.official, own)).toBe(true);
+		}
+	});
+
+	it("[AC-67] accepts in typed answers the union of every language's spellings, French first", () => {
+		for (const [, data] of entries) {
+			expect(data.accepted).toEqual([...new Set(LOCALES.flatMap((l) => data.spellings[l]))]);
+		}
+		expect(LETTERS.Ж.spellings.fr).toContain('j');
+		expect(LETTERS.Ж.spellings.en).not.toContain('j');
+		expect(LETTERS.Ж.accepted).toEqual(['j', 'zh']);
 	});
 
 	it('teaches a letter as a combination of itself and earlier letters', () => {

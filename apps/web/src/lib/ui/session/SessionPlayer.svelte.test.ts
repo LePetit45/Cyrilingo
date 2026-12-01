@@ -209,3 +209,39 @@ describe('reading input on a touch screen', () => {
 		await expect.element(continueButton()).toBeVisible();
 	});
 });
+
+describe('in English', () => {
+	beforeEach(() => asGuest(undefined, { language: 'en' }));
+
+	it('[AC-69] [AC-67] asks, checks and explains in English, with English spellings', async () => {
+		await play([
+			{
+				kind: 'letterToSound',
+				letter: 'Ж',
+				choices: [{ letter: 'Ж' }, { letter: 'З' }, { latin: 'x' }, { letter: 'Ш' }]
+			},
+			{ kind: 'soundToLetter', letter: 'Ъ', choices: ['Ъ', 'А', 'Ь', 'О'] },
+			reading('живот')
+		]);
+		await expect
+			.element(page.getByRole('heading', { name: 'How do you read this letter?' }))
+			.toBeVisible();
+		await page.getByRole('button', { name: 'z', exact: true }).click();
+		await expect.element(page.getByText('Not quite…')).toBeVisible();
+		expect(textOf('.feedback .answer')).toBe('Жж → “zh”');
+		await page.getByRole('button', { name: 'Continue' }).click();
+
+		await expect.element(page.getByText('“ă”')).toBeVisible();
+		await page.getByRole('button', { name: 'Ъъ', exact: true }).click();
+		await page.getByRole('button', { name: 'Continue' }).click();
+
+		await expect.element(page.getByRole('heading', { name: 'Read this word' })).toBeVisible();
+		await expect
+			.element(page.getByRole('textbox', { name: 'Your reading, in Latin letters' }))
+			.toHaveAttribute('lang', 'en');
+		await userEvent.keyboard('zhivot{Enter}');
+		await expect.element(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+		expect(textOf('.meaning')).toBe('Meaning: life');
+		expect(document.body.textContent).not.toMatch(/[«»]/);
+	});
+});

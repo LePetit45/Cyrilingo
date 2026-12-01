@@ -4,6 +4,7 @@
 import type { BulgarianLetter } from './alphabet.js';
 import { LESSONS } from './content/course.js';
 import type { Lesson } from './content/types.js';
+import { isLocale, type Locale } from './locale.js';
 
 export interface Progress {
 	/** Ids of the completed lessons, in course order. */
@@ -18,11 +19,21 @@ export interface Settings {
 	soundEffects: boolean;
 	/** Whether the welcome screen was shown, so it only appears on first launch (spec §7.2). */
 	welcomed: boolean;
+	/**
+	 * The interface language chosen in the settings, or null to follow the browser's
+	 * (SPEC.md › UI › Languages).
+	 */
+	language: Locale | null;
 }
 
 export const EMPTY_PROGRESS: Progress = { completedLessons: [], examPassed: false };
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, soundEffects: true, welcomed: false };
+export const DEFAULT_SETTINGS: Settings = {
+	sound: true,
+	soundEffects: true,
+	welcomed: false,
+	language: null
+};
 
 /** The part of the Web Storage API used here, so tests can pass an in-memory store. */
 export type KeyValueStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -102,9 +113,15 @@ export function savePendingProgress(store: KeyValueStore, pending: Progress): vo
 export function loadSettings(store: KeyValueStore): Settings {
 	const saved = read(store, SETTINGS_KEY);
 	if (!isRecord(saved)) return DEFAULT_SETTINGS;
-	const flag = (key: keyof Settings) =>
+	const flag = (key: 'sound' | 'soundEffects' | 'welcomed') =>
 		typeof saved[key] === 'boolean' ? saved[key] : DEFAULT_SETTINGS[key];
-	return { sound: flag('sound'), soundEffects: flag('soundEffects'), welcomed: flag('welcomed') };
+	return {
+		sound: flag('sound'),
+		soundEffects: flag('soundEffects'),
+		welcomed: flag('welcomed'),
+		// A language this version does not know (any more) falls back to the browser's.
+		language: isLocale(saved.language) ? saved.language : null
+	};
 }
 
 export function saveSettings(store: KeyValueStore, settings: Settings): void {

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { memoryStore } from './testing.js';
 
 let storage: ReturnType<typeof memoryStore>;
+/** The browser's preferred languages, as `navigator.languages` gives them. */
+let languages: readonly string[];
 
 /** A fresh copy of the module, reading the localStorage of the test. */
 async function load() {
@@ -12,6 +14,12 @@ async function load() {
 beforeEach(() => {
 	storage = memoryStore();
 	vi.stubGlobal('localStorage', storage);
+	languages = ['fr-FR'];
+	vi.stubGlobal('navigator', {
+		get languages() {
+			return languages;
+		}
+	});
 });
 
 afterEach(() => vi.unstubAllGlobals());
@@ -48,7 +56,12 @@ describe('app state', () => {
 		);
 		const { app } = await load();
 		expect(app.progress).toEqual({ completedLessons: ['l1'], examPassed: false });
-		expect(app.settings).toEqual({ sound: false, soundEffects: true, welcomed: true });
+		expect(app.settings).toEqual({
+			sound: false,
+			soundEffects: true,
+			welcomed: true,
+			language: null
+		});
 	});
 
 	it('saves each change of progress', async () => {
@@ -68,7 +81,42 @@ describe('app state', () => {
 	it('saves a change of settings, keeping the others', async () => {
 		const { app } = await load();
 		app.updateSettings({ soundEffects: false });
-		expect(app.settings).toEqual({ sound: true, soundEffects: false, welcomed: false });
+		expect(app.settings).toEqual({
+			sound: true,
+			soundEffects: false,
+			welcomed: false,
+			language: null
+		});
 		expect(JSON.parse(storage.data.get('cyrilingo.settings.v1')!)).toEqual(app.settings);
+	});
+});
+
+describe('interface language', () => {
+	it("[AC-66] follows the browser's language when supported, else French", async () => {
+		languages = ['en-US', 'fr'];
+		expect((await load()).app.locale).toBe('en');
+		languages = ['de-DE'];
+		expect((await load()).app.locale).toBe('fr');
+	});
+
+	it('[AC-65] applies the language chosen in the settings at once, and keeps it after a reload', async () => {
+		const { app } = await load();
+		expect(app.locale).toBe('fr');
+		app.updateSettings({ language: 'en' });
+		expect(app.locale).toBe('en');
+		// `m` is the module loaded with this app state, which sets where its language comes from.
+		const { m } = await import('#lib/i18n/index.js');
+		expect(m.settings.title).toBe('Settings');
+
+		const reloaded = (await load()).app;
+		expect(reloaded.locale).toBe('en');
+		expect(reloaded.settings.language).toBe('en');
+	});
+
+	it('[AC-65] keeps a choice made against the browser language', async () => {
+		languages = ['en-GB'];
+		const { app } = await load();
+		app.updateSettings({ language: 'fr' });
+		expect((await load()).app.locale).toBe('fr');
 	});
 });

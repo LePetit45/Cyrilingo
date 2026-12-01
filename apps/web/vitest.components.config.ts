@@ -16,7 +16,11 @@ export default defineConfig({
 			enabled: true,
 			headless: true,
 			// Muted, like the end-to-end tests: the components never make a sound.
-			provider: playwright({ launchOptions: { args: ['--mute-audio'] } }),
+			// A French browser, like the end-to-end tests: the interface follows its language.
+			provider: playwright({
+				launchOptions: { args: ['--mute-audio'] },
+				contextOptions: { locale: 'fr-FR' }
+			}),
 			instances: [{ browser: 'chromium' }]
 		}
 	}
